@@ -72,6 +72,7 @@
 \newcommand{\red}[1]{\textcolor{red}{#1}}
 \newcommand{\blue}[1]{\textcolor{blue}{#1}}
 \newcommand{\purpole}[1]{\textcolor[rgb]{0.7,0.2,0.7}{#1}}
+\newcommand{\teal}[1]{\textcolor{teal}{#1}}
 
 
 \usepackage[nomain, acronym, symbols]{glossaries}
@@ -136,7 +137,7 @@
 \newacronym{LOSO}{LOSO}{Leave One Subject Out}
 
 \newacronym{GPU}{GPU}{Graphics Processing Unit}
-
+\newacronym{EEG}{EEG}{Electroencephalogram}
 
 \newacronym{MTF}{MTF}{Markov Transition Field}
 \newacronym{RP}{RP}{Recurrence Plot}
@@ -221,7 +222,7 @@
 
 
 
-\journal{Information Sciences}
+\journal{ Biomedical Signal Processing and Control}
 
 \begin{document}
 
@@ -300,28 +301,44 @@ Intelligent Systems \sep Biomedical Engineering \sep Computer Vision \sep Photop
 \section{Introduction} \label{sec_intro}
 
 
-The pursuit of enhanced clinical longevity and patient quality of life has driven significant research in medical monitoring technologies. 
-One of the main research areas in that regard is medicine, which provides means of preventing and remedying accidents and diseases. 
-Asymptomatic cardiovascular pathologies, such as atheroma formation, present significant clinical risks, including acute ischemic events and strokes~\cite{atheromas}.
-For that reason, it is vital to seek regular medical consultation to detect diseases in their early stages. The treatability of certain conditions, such as cardiac amyloidosis, is often contingent upon early diagnosis~\cite{cardiac-amyloidosis}.
-However, personalized professional care can be expensive and often lacks the real-time responsiveness required to manage acute events when a patient is outside of a hospital setting.
-As a result, there is a growing demand for autonomous and continuous health monitoring systems.
 
 
-In this context, a promising solution for that demand is to use wearable devices for enabling affordable continuous health monitoring applications.
-Examples of wearable devices include quotidian objects, with the shape of belts, bracelets, rings, shoe soles, clothing, etc~\cite{van2024smart}.
-Smartwatches are a common category of wearables capable of running multiple health-monitoring applications.
-These applications are facilitated by the advent of the \gls{IoT}, which is defined as a scalable network of interconnected devices that exchange data captured by various sensors~\cite{aouedi2024survey}.
-These sensors capture vital physiological indicators, including thermal fluctuations, hemodynamic parameters, and neuroelectrical activity.
-These sensors are significant to capture environmental and physiological data that are valuable for healthcare, since they provide indicators of the patient's physiological state~\cite{ECG-diagnosis}. 
+
+\red{The pursuit of enhanced clinical longevity and quality of life has driven significant research in autonomous, continuous health monitoring, motivated by the fact that early diagnosis is critical for the treatability of many cardiovascular conditions~\cite{atheromas, cardiac-amyloidosis}, while personalized professional care remains costly and often lacks the real-time responsiveness needed outside a hospital setting. Wearable devices, e.g., smartwatches, bracelets, and rings, address this demand by leveraging IoT sensor networks to continuously capture physiological indicators relevant to healthcare~\cite{van2024smart, aouedi2024survey, ECG-diagnosis}. Among these sensors, \gls{PPG} is one of the most versatile and widely deployed, given its low cost and unobtrusive optical sensing of skin blood-flow variations.}
+\teal{Beyond passive monitoring, some wearable and assistive devices use biosignals to directly trigger physical actuation. For example, Inoue et al.~\cite{inoue2024wrist} developed a myoelectric prosthetic hand control system that preserves residual wrist function for individuals with symbrachydactyly, where electromyographic signals are used to drive hand movement in real time. In such applications, the consequences of degraded or misinterpreted signal quality extend beyond diagnostic inaccuracy to the reliability of the physical actuation itself, further underscoring the importance of rigorous \gls{SQA} across biosignal-driven \gls{HMA}.}
+\teal{This demand is exemplified by high-stakes clinical applications that depend on continuous, closed-loop physiological feedback. For instance, Xie et al.~\cite{xie2026plantar} proposed a plantar multi-parameter stimulation-feedback framework for post-stroke gait rehabilitation, in which continuous sensor feedback directly modulates therapeutic stimulation in real time. Such applications underscore that the reliability of the underlying physiological signal is not merely a diagnostic concern but a prerequisite for the safety and efficacy of the intervention itself.}
+
+% The pursuit of enhanced clinical longevity and patient quality of life has driven significant research in medical monitoring technologies. 
+% One of the main research areas in that regard is medicine, which provides means of preventing and remedying accidents and diseases. 
+% Asymptomatic cardiovascular pathologies, such as atheroma formation, present significant clinical risks, including acute ischemic events and strokes~\cite{atheromas}.
+% For that reason, it is vital to seek regular medical consultation to detect diseases in their early stages. The treatability of certain conditions, such as cardiac amyloidosis, is often contingent upon early diagnosis~\cite{cardiac-amyloidosis}.
+% However, personalized professional care can be expensive and often lacks the real-time responsiveness required to manage acute events when a patient is outside of a hospital setting.
+% As a result, there is a growing demand for autonomous and continuous health monitoring systems.
+
+
+% In this context, a promising solution for that demand is to use wearable devices for enabling affordable continuous health monitoring applications.
+% Examples of wearable devices include quotidian objects, with the shape of belts, bracelets, rings, shoe soles, clothing, etc~\cite{van2024smart}.
+% Smartwatches are a common category of wearables capable of running multiple health-monitoring applications.
+% These applications are facilitated by the advent of the \gls{IoT}, which is defined as a scalable network of interconnected devices that exchange data captured by various sensors~\cite{aouedi2024survey}.
+% These sensors capture vital physiological indicators, including thermal fluctuations, hemodynamic parameters, and neuroelectrical activity.
+% These sensors are significant to capture environmental and physiological data that are valuable for healthcare, since they provide indicators of the patient's physiological state~\cite{ECG-diagnosis}. 
 %For instance, certain \gls{ECG} patterns can signal a post-ischemic state~\cite{ECG-diagnosis}.
 
 
 
-Despite the advantages of continuous health monitoring using wearables, the extraction of physiological signals are often vulnerable to signal artifacts and environmental noise. 
-\gls{PPG} signals, one of the most versatile sensed data in wearables, are influenced by various factors, including ambient light, hardware limitations, and dermal characteristics. These artifacts can impair signal integrity to the point that its use becomes unfeasible for diagnostic use.
-Moreover, \gls{PPG} signals are highly susceptible to artifacts generated by motion or noise sources. For instance, wrist movements can disrupt the signal in a smartwatch \gls{PPG} sensor~\cite{ppg-1}, though the degree of distortion varies with the signal power and wavelength. These variation can cause high-amplitude distortions that not only can destroy the core information, but can also produce misleading events. 
+%Despite the advantages of continuous health monitoring using wearables, the extraction of physiological signals are often vulnerable to signal artifacts and environmental noise. 
+%\gls{PPG} signals, one of the most versatile sensed data in wearables, are influenced by various factors, 
+\red{Despite these advantages, \gls{PPG} signal extraction remains vulnerable to signal artifacts and environmental noise, being influenced by various factors, }
+including ambient light, hardware limitations, and dermal characteristics. These artifacts can impair signal integrity to the point that its use becomes unfeasible for diagnostic use.
+%Moreover, \gls{PPG} signals are highly susceptible to artifacts generated by motion or noise sources. For instance, wrist movements can disrupt the signal in a smartwatch \gls{PPG} sensor~\cite{ppg-1}, though the degree of distortion varies with the signal power and wavelength. These variation can cause high-amplitude distortions that not only can destroy the core information, but can also produce misleading events. 
+\red{Moreover, \gls{PPG} signals are highly susceptible to artifacts generated by motion or noise sources.
+\teal{This vulnerability to noise and motion is not exclusive to cardiovascular signals: continuous wearable monitoring of other bio-signals faces comparable robustness challenges, as illustrated by Ou et al.~\cite{ou2024detecting}, who developed shape-based sEMG features for real-time muscle fatigue detection in community settings, where signal quality and sensitivity constraints similarly limit the reliability of continuous, unsupervised monitoring.}
+In smartwatch \gls{PPG} sensors, wrist movement disrupts the signal through several concurrent mechanisms.
+The optical path can be momentarily broken or its contact pressure altered as the sensor decouples from the skin, tissue and venous blood can be displaced in ways that introduce spurious volumetric changes unrelated to the cardiac cycle, and ambient light can leak into the sensor during movement~\cite{ppg-1}.
+During locomotion, such as walking or running, these mechanisms combine into quasi-periodic motion artifacts whose frequency content can overlap with, and therefore be mistaken for, the true heart-rate band, while the degree of distortion also varies with signal power and wavelength.
+These effects can cause high-amplitude distortions that not only destroy the core information but can also produce misleading events~\cite{lucafo2023signal}.}
 Such distortions are unacceptable in healthcare contexts since noisy signals can lead the monitoring system to misdiagnosis, exposing healthy patient to unnecessary risk, while may leave an at-risk patient without essential care.
+\teal{This concern is not unique to cardiovascular monitoring: in traumatic brain injury biomechanics, for instance, Zhan et al.~\cite{zhan2025differences} showed that the choice of calculation scheme for a single kinematic quantity, the maximal principal strain rate, produces materially different values across in-vivo and in-silico datasets, underscoring that measurement and processing choices can themselves introduce clinically relevant uncertainty even before diagnostic interpretation begins.}
 For these reasons, ensuring signal integrity is crucial before proceeding with further health status estimation.
 This process, termed \glsfirst{SQA}, is responsible for classifying which segments of the incoming \gls{PPG} signal are of sufficient quality to ensure reliable measurements for the health applications.
 \gls{SQA} is the focus of this paper, which proposes an objective method for evaluating \gls{PPG} signals.
@@ -335,6 +352,7 @@ Historically, \gls{ECG} and \gls{PPG} are the two most prevalent methods for eva
 The \gls{ECG} has long been considered the clinical gold standard for monitoring heart rate and diagnosing cardiovascular conditions. 
 It monitors the electrical impulses responsible for myocardial contractions through electrodes attached to the skin, usually positioned on the chest and limbs.
 While \gls{ECG} is the clinical standard, its requirement for surface electrodes and stable skin contact makes it less suitable for continuous monitoring in unconstrained environments.
+\teal{Hardware-level efforts to relax this requirement for rigid, fixed-position electrodes are also being explored in bioelectrical sensing more broadly. For example, Peng et al.~\cite{peng2025magnetically} developed soft, magnetically actuated electrodes capable of repositioning across multisite electrophysiological recordings on dynamic tissue surfaces, illustrating that hardware innovation toward softer and more adaptive electrode designs is an active research direction, complementary to the sensor-modality shift toward optical approaches such as \gls{PPG} discussed in this work.}
 Conversely, \gls{PPG} offers a more convenient approach for monitoring cardiorespiratory status under these unconstrained scenarios.
 \gls{PPG} employs compact optical sensors and a light source to detect variations in skin color caused by blood flow following each heartbeat. The \gls{PPG} measures the blood flow rate in tissues (e.g. wrist), influenced by the heart's pumping action, making it particularly effective for peripheral circulation monitoring, especially with wrist-worn or finger-mounted devices. Since both \gls{ECG} and \gls{PPG} gauge cardiovascular and circulatory parameters, they are interconnected, as depicted in Figure~\ref{fig:ecg_and_ppg}. The similarity in the signal periods of both methods suggests that either can be used to analyze metrics such as the \gls{IBI}. Additionally, Figure~\ref{fig:ecg_and_ppg} emphasizes the reference points often utilized to assess health indicators related to blood pressure, oxygen saturation, and more.
 Consequently, \gls{PPG} emerges as a viable alternative to \gls{ECG}, particularly in unconstrained scenarios.
@@ -531,16 +549,28 @@ The following section provides a more comprehensive review of deep learning appl
 }
 
 
+
+
+
+\teal{This trend toward attention-based artifact handling is not confined to cardiovascular signals. For instance, Zhang et al.~\cite{zhang2026standnet} proposed STAND-Net, a spiking neural network that uses a spike-rate attention mechanism to dynamically localize and suppress artifacts in \gls{EEG} signals for wearable brain-computer interfaces, achieving high-fidelity artifact removal at a fraction of the power cost of comparable deep neural networks. This illustrates that specialized attention mechanisms for dynamic noise isolation are an active direction across 1D physiological time-series more broadly, motivating their exploration for \gls{PPG} \gls{SQA} as well.}
+
+
+
+
 \subsubsection{Signal quality assessment using deep learning}
 \label{sec:deep_learning}
+
 
 \gls{DL} methods have demonstrated the capacity to achieve superior accuracy compared to feature-based models even when arrhythmic conditions are present \cite{arrhythmia-3}.
 In contrast to hand-crafted features, \gls{DL} architectures automatically extract hierarchical representations from the input signal to create models that adapt to diverse training contexts.
 Furthermore, high-quality datasets provide the necessary resources for these models to develop robustness against variations in signal conditions.
+% Despite these advantages, \gls{DL} models function as black boxes that lack interpretability regarding the specific reasons for a given quality score.
+% These architectures also necessitate large volumes of data for optimal parameter optimization.
+% Nevertheless, the potential for \gls{DL} to provide the accuracy and robustness required for clinical applications justifies its investigation in the \gls{SQA} domain.
 Despite these advantages, \gls{DL} models function as black boxes that lack interpretability regarding the specific reasons for a given quality score.
 These architectures also necessitate large volumes of data for optimal parameter optimization.
+\red{This trend extends beyond cardiovascular signals: Chen et al.~\cite{chen2026eeg} recently applied an optimized \gls{DL} architecture to isolate fatigue-related patterns from noisy \gls{EEG} recordings, reinforcing that automated, learned feature extraction is increasingly favored over hand-crafted features across noise-susceptible physiological signals in general.}
 Nevertheless, the potential for \gls{DL} to provide the accuracy and robustness required for clinical applications justifies its investigation in the \gls{SQA} domain.
-
 
 
 In this context, several studies have proposed 1D \gls{CNN} architectures that process raw input signals directly.
@@ -631,6 +661,7 @@ The aggregation of these distinct projections is defined here as \gls{PMix}.
 
 
 \subsection{Recurrence Plot}
+\label{sec_rp}
 
 The \gls{RP} method was introduced by Eckmann et al.~\cite{rp-1} to visualize the fundamental properties and recurrence behaviors of time series data.
 Since its inception, the application of \gls{RP} has expanded across various domains including earth sciences, finance, engineering, and physics~\cite{rp-2}.
@@ -729,6 +760,7 @@ $RP$ and $RP'$ are illustrated in Figures~\ref{fig:method:rp:thresholded} and \r
 
 
 \subsection{Gramian Angular Field}
+\label{sec_gaf}
 
 The work of Oates et al.~\cite{gaf-mtf-1} introduced the \gls{GAF} method. This method, in summary, encodes the signal into angular relationships between pair of points. The first step to do this is to convert the signal $X=\{x_1,x_2,\cdots,x_n\}$, with $x_i \in \mathbb{R}$, $n \in \mathbb{N}$ samples, and time instants $\{t_1,t_2,...,t_n\}$, into a polar coordinate series $P=\{p_1,p_2,\cdots,p_n\}$ with $p_i \in \mathbb{R}$. One manner to do that is to associate the time $i \in \mathbb{N}$ to the radius $r_i \in \mathbb{R}$ and the value $x_i \in \mathbb{R}$ to the angle by the inverse of the cosine as follows:
 \begin{align}
@@ -803,6 +835,7 @@ Figure~\ref{fig:method:gaf} illustrates the \gls{GASF} and \gls{GADF} representa
 
 
 \subsection{Markov Transition Field}
+\label{sec_mtf}
 
 Oates et al.~\cite{gaf-mtf-1} proposed the \gls{MTF} as well, based on a signal to graph mapping of Campanharo et al.~\cite{mtf-1}. In fact, that mapping is the first step of this method. We map the signal $X=\{x_1,x_2,...,x_n\}$, with $x_i \in \mathbb{R}$, to a graph $G=(N,W)$, with nodes set $N$ and edges weights adjacency matrix $W$. Its nodes $N$ corresponds to $m \in \mathbb{N}$ quantile bins $Q_i \subseteq \{x_i | i \in \{1,2,...,n\}\}$, that is, $|Q_1|=|Q_2|=...=|Q_n|$ and, $\forall q_1 \in Q_1, \forall q_2 \in Q_2, ..., \forall q_n \in Q_n$, we have that $q_1 \leq q_2 \leq ... \leq q_n$. In other words, those quantiles bins separate the signal $X$ into bands $Q_i$ with equal amount of samples $x_i$. Figure~\ref{fig:method:mtf_signals} pictures this concept for the example signal. The other graph component, its edges, are directed and corresponds to the probability of a sample $x_{k+1}$, consecutive to a uniformly randomly chosen sample of a certain quantile $x_k \in Q_i$ (must have a consecutive), belonging to a certain quantile $Q_j$. Those edges are akin to transitions of first-order Markov chains, since the probabilities summation of the transitions that sources from a state is always equal to $100\%$.
 
@@ -832,6 +865,7 @@ Since that graph does not retain temporal relationships, the second step of the 
     \text{MTF}_{i,j} = W_{u,v} \quad \text{where} \quad x_i \in Q_u, x_j \in Q_v,
 \end{equation}
 where each cell $\text{MTF}_{i,j}$ contains the transition probability between the quantiles $(Q_u,Q_v)$ to which the samples $(x_i,x_j)$ belong.
+\teal{While the adjacency matrix $ W_{m \times m}$ used here is small and constructed per-signal. Topology-aware graph processing has also been studied at a much larger scale in other computing domains. For example, Gan~\cite{gan2025tianhegraph} addressed efficient processing of graphs with billions to trillions of edges on supercomputing infrastructure. Such large-scale techniques target graph sizes and topologies far beyond the single-signal transition matrix used in MTF and are not directly applicable here. They do illustrate that graph-based representations of relational data remain an active area of systems research beyond the signal-processing context of this work.}
 Figure~\ref{fig:method:mtf} pictures the final result of the method applied to the example signal. 
 
 
@@ -850,8 +884,13 @@ Figure~\ref{fig:method:mtf} pictures the final result of the method applied to t
     \label{alg:mtf_reconstruction}
 \end{algorithm}
 
+\teal{More broadly, efficient construction of graph-based data structures has been studied at scale in other computing domains (e.g., Gan~\cite{gan2025graphservice}, for large-scale distributed graph services), though such approaches target graph sizes and topologies far larger than the single-signal transition graph used in MTF and are not directly applicable without substantial adaptation.}
+
+
 
 \subsection{VisionPPG: Computer vision using projection mix}
+
+  \red{Each of these projections, taken individually, captures only a partial view of the signal's structure and consequently has specific limitations for \gls{SQA}. \gls{RP} encodes recurrence and self-similarity between phase-space points but discards absolute amplitude and directionality, making it insensitive to distortions that alter signal scale without disrupting recurrence patterns.\gls{GAF} encode global angular relationships between all pairs of samples, which requires rescaling the signal to $[-1,1]$ and folds distinct amplitude values onto the same angular position, discarding fine-grained amplitude information in the process. \gls{MTF} discretizes the signal into quantile bins before encoding transition probabilities which preserves statistical transition dynamics but sacrifices the exact amplitude values within each bin, as reflected in its probabilistic, non-exact reconstruction. Because \gls{PPG} artifacts manifest at different scales and through different mechanisms, ranging from macro-scale baseline wander to micro-scale high-frequency noise and localized motion artifacts (Figure~\ref{fig:method:noises}), a single projection is unlikely to expose all of these patterns simultaneously. This motivates fusing complementary projections into a single representation, rather than relying on any one projection in isolation.}
 
 The fundamental objective of signal projection methods is to map the morphological properties and temporal dynamics of a signal into distinct visual patterns.
 This concept is highly applicable to the assessment of signal quality.
@@ -861,7 +900,7 @@ For instance, baseline wander manifests as a limited number of large-scale struc
 Furthermore, localized noise often creates cross-like artifacts in the projection space as shown in the local noise column of Figure~\ref{fig:method:noises}.
 The sensitivity of these projections is also evident in the presence of Gaussian or impulsive noise. Gaussian noise tends to preserve high-level structural features while obscuring finer details, whereas impulsive noise generates distinct vertical and horizontal lines.
 Consequently, these projections are suitable for \gls{SQI} estimation using computer vision models because they represent noise characteristics as discernible visual features that these architectures are designed to identify.
-
+\teal{This premise, that \gls{CV} architectures can effectively extract and refine dynamic, motion-related information from image-based representations, is also supported by evidence from other domains. For instance, Lin et al.~\cite{lin2026rprnn} proposed a recursive prediction-refinement neural network that estimates dense displacement fields directly from particle velocimetry image pairs, achieving strong accuracy and generalization across diverse flow regimes. While that model estimates motion between two successive frames rather than decoding temporal dynamics already encoded within a single image, as our projections do, both settings rely on the same underlying capability of CV architectures to resolve fine-grained dynamic structure from spatial image data.}
 
 
 {
@@ -995,7 +1034,10 @@ The data acquisition process involved 48 \gls{PPG} recordings collected from 12 
 These recordings were obtained under two specific conditions including a static seated position and an ambulatory walking state.
 The static condition typically yielded high-quality signals whereas the ambulatory state was prone to motion artifacts and lower quality recordings.
 Because the walking condition was performed only once per subject, approximately 25\% of the dataset is categorized as low-quality.
-Consequently, the dataset exhibits a class imbalance that was addressed through specific mitigation techniques during the experimental phase..
+Consequently, the dataset exhibits a class imbalance that was addressed through specific mitigation techniques during the experimental phase.
+\red{The 12 subjects were balanced by sex (6 female, 6 male), aged between 21 and 61 years (mean 36, median 24 years)~\cite{butppg}.
+The original database documentation does not report pre-existing cardiac conditions or arrhythmias for this cohort, and recruitment appears to reflect a generally healthy volunteer population rather than a clinically diagnosed one.
+This is consistent with the absence of confirmed arrhythmic cases already noted as a limitation in Section~\ref{sec:Limitations}.}
 
 
 To establish signal quality labels, five experts estimated heart rates from the \gls{PPG} signals using custom software.
@@ -1015,6 +1057,7 @@ Given that \gls{BUTPPG} contains only 12 subjects, the data was partitioned into
 This subject-level partitioning is essential to prevent data leakage because the inclusion of signals from the same subject in both training and testing sets would introduce significant bias and artificially inflate performance results.
 By adopting this approach, every sample is utilized as a test case across the $K$ iterations while maintaining strict subject independence.
 Furthermore, the training partition of each fold was subdivided to create a validation set comprising three subjects for hyperparameter optimization and early stopping.
+\red{Data leakage was mitigated at every level of subject-level granularity rather than sample-level granularity. Specifically, the outer test fold, the inner early-stopping validation subjects, and the training subjects were always disjoint sets of whole subjects, ensuring that no signal from a given subject appeared in more than one role within a fold.}
 The results presented in this papers correspond to the mean ($\mu$) accuracy of these multiple folds along with its standard deviation ($\sigma$).
 
 
@@ -1180,20 +1223,36 @@ The inclusion of these diverse models ensures a comprehensive evaluation of the 
 
 \subsection{Defining the hyperparameters}
 
-However, defining the models alone is insufficient, as the selection of their hyperparameters is also required. Hyperparameters are parameters related to the learning process, rather to the model itself. For the Aeon models, the default hyperparameters provided by the library were used for convenience reasons, even though they are not the optimal ones. For the computational vision models, while most hyperparameters were set to their defaults, our experiments employed hyperparameter search for the learning rate, used by the optimization algorithm to search for better hyperparameters than the defaults provided by the PyTorch library. The Optuna library~\cite{optuna} conducted this search by heuristically exploring the parameter space dynamically defined in the user code. Optuna prunes the search-space tree using various methods, and in our experiments, the median pruning method was applied. In this case, the guiding metric for the heuristic search was the accuracy score, defined as the ratio of correct predictions to the total number of samples. It was chosen since maximizing that ratio is desired, as the more correct predictions, the better. The accuracy was measured on a validation dataset of size equal to 2 subjects, created through a simple random split. This functionality allowed us to find a near-optimal combination of parameters without exhaustively testing all possible cases, using the model's validation dataset score as a heuristic.
+However, defining the models alone is insufficient, as the selection of their hyperparameters is also required. Hyperparameters are parameters related to the learning process, rather to the model itself.
+%For the Aeon models, the default hyperparameters provided by the library were used for convenience reasons, even though they are not the optimal ones. 
+\red{For the Aeon models, the library-default hyperparameters were used, since these defaults were empirically calibrated by the toolkit's maintainers across the UCR/UEA benchmark archives~\cite{aeon2024} and are widely adopted as standard baselines in the time series classification literature.}
+For the computational vision models, while most hyperparameters were set to their defaults, our experiments employed hyperparameter search for the learning rate, used by the optimization algorithm to search for better hyperparameters than the defaults provided by the PyTorch library. The Optuna library~\cite{optuna} conducted this search by heuristically exploring the parameter space dynamically defined in the user code. Optuna prunes the search-space tree using various methods, and in our experiments, the median pruning method was applied. In this case, the guiding metric for the heuristic search was the accuracy score, defined as the ratio of correct predictions to the total number of samples. It was chosen since maximizing that ratio is desired, as the more correct predictions, the better. 
+The accuracy was measured on a validation dataset of size equal to 2 subjects, created through a simple random split.
+This learning-rate search was performed once, using a fixed 2-subject split, prior to and independently of the subsequent \gls{LOSO} evaluation. 
+Because this split was not constrained relative to the 12 \gls{LOSO} folds, the two subjects used for learning-rate selection could coincide with the held-out test subject in a given fold, meaning the selected learning rate may not be strictly independent of every fold's test data. We acknowledge this as a limitation of the current hyperparameter search design.
+This functionality allowed us to find a near-optimal combination of parameters without exhaustively testing all possible cases, using the model's validation dataset score as a heuristic.
 
 \subsection{Training strategy}
 
 Given the aforementioned models, dataset, and its divisions, it was necessary to establish the training method for adjusting the models' parameters straightforwardly.
-Experiment involved feeding the models by loading the signals data, applying random oversampling before transforming them, as the dataset was unbalanced. After performing the projection transform, our experiment loaded pre-trained model weights provided by PyTorch, which were originally trained on the ImageNet~\cite{ImageNet} dataset.
+%Experiment involved feeding the models by loading the signals data, applying random oversampling before transforming them, as the dataset was unbalanced.
+Experiment involved feeding the models by loading the signals data, applying random oversampling \red{exclusively to each fold's training partition} before transforming them, as the dataset was unbalanced.
+ After performing the projection transform, our experiment loaded pre-trained model weights provided by PyTorch, which were originally trained on the ImageNet~\cite{ImageNet} dataset.
 Transfer learning was employed by utilizing pre-trained ImageNet weights; this leverages the model's existing capacity for low-level feature extraction (e.g., edges and textures) relevant to 2D signal projections.
 Following that, we fitted the PyTorch models using the Adam optimization algorithm~\cite{Adam} to minimize the cross-entropy loss function. A reason to use that algorithm is that it surpassed some of the other options present in the PyTorch library when tested in several datasets \cite{Adam}. The implementation of the training strategy performed this optimization cycle with a number of epochs determined by a median-deviation-based early stopping technique, through the assumption that a low dispersion on the last epochs indicates a convergence to a local-optimal in the search space. The formula below gives the score of the $n$-th epoch:
-\begin{equation}
-    S_{ES}(n) = \operatorname*{median}_{i \in \{0, \dots, 9\}} \left( \left| l_{n-i} - \operatorname*{median}_{j \in \{0, \dots, 9\}} (l_{n-j}) \right| \right)
+\begin{equation} \label{eq_median}
+    S_{ES}(n) = \operatorname*{med}_{i \in \{0, \dots, 9\}} \left( \left| l_{n-i} - \operatorname*{med}_{j \in \{0, \dots, 9\}} (l_{n-j}) \right| \right)
     %S_{ES}(n) = \text{median} \left( \left| l_{n-i} - \text{median}_{j \in \{0, \dots, 9\}} (l_{n-j}) \right| \right)_{i=0}^{9}
     %S_{ES}(n) = med([|l_{n-i} - med([l_{n-i}]_{i=0}^9)|]_{i=0}^{9}),
 \end{equation}
-\noindent where $l_k$ is the loss value (i.e., cross-entropy loss) of the $k$-th epoch, ${med}$ is the median and $[f(i)]_{i=0}^p$ is the sequence generated by $f(i)$ when varying $i$ from $0$ to $p$. In other words, the formula calculates the median of the absolute deviations of the medians of the last 10 loss values using the central value. If $S_{ES}(n) \leq 0.1$, the training stops in the $n$-th epoch. With that established, it remains to determine the metrics to be measured for smoother readability.
+\noindent where $l_k$ is the loss value (i.e., cross-entropy loss) of the $k$-th epoch. In other words, the formula calculates the median of the absolute deviations of the medians of the last 10 loss values using the central value. If $S_{ES}(n) \leq 0.1$, the training stops in the $n$-th epoch. 
+\red{This criterion was preferred over a standard patience-based rule, which stops training after $p$ consecutive epochs without improvement in validation loss, for two reasons. First, patience-based stopping compares each epoch's loss against a single running best value, so a criterion that is not robust to a single anomalously low or high value can trigger premature stopping or, conversely, delay stopping past the point of convergence.
+This risk is amplified here because the validation set used for early stopping comprises only three subjects, which produces higher epoch-to-epoch loss variance than would be expected from a larger validation set.
+The median in Equation~\ref{eq_median} has a breakdown point of 50\%, meaning it remains stable even if roughly half of the last epochs are affected by transient loss spikes, whereas a single-value comparison has no such robustness. Second, patience-based stopping requires selecting the patience window $p$ as an additional hyperparameter, which would need to be tuned separately for each of the \gls{CV} architectures evaluated in this study. 
+The median-deviation criterion instead directly measures the dispersion of the loss trajectory around its own central tendency over a fixed window, providing a self-normalizing convergence signal without introducing a further architecture-specific hyperparameter.
+%We note that the window size (10 epochs) and threshold (0.1) were set empirically rather than derived analytically, and a formal sensitivity analysis of this mechanism, as noted in Section 5, remains future work.
+}
+%With that established, it remains to determine the metrics to be measured for smoother readability.
 
 \subsection{Performance measurements}
 
@@ -1266,7 +1325,16 @@ Figure~\ref{fig:framework} illustrates the experiment framework applied to each 
 
 \subsection{Implementation details}
 
-The dataset sourcing procedure was carried out using the PyTorch multithreading data feeding solution, dataloader. This was configured to load batches of size 32 for all \gls{CV} models to make the comparison more uniform, since that variable can change their performance. Prior to loading the batches, the training dataset was balanced using the Imbalanced Learn library~\cite{ImbalancedLearn2017} and its random oversampling method, since it is a open source implementation of an algorithm that equalizes the proportion of labels in the learning process, avoiding an label unbalance that our experiment design hypothesizes that it could overfit the model to a specific label, which is undesirable. The batches were then transformed from 1D signals into 2D images using the projection algorithms of the PyTS library~\cite{PyTS}, which allows the reproducibility of such transformations for being open source. Although the signals are now 2D, their width and height might not be compatible with the original network's input dimensions, especially considering pre-trained weights. To address this issue, the PyTorch resize transform was applied to adjust the width and height. Additionally, a new convolutional layer corresponding to the \gls{PMix} method was incorporated.
+The dataset sourcing procedure was carried out using the PyTorch multithreading data feeding solution, dataloader. This was configured to load batches of size 32 for all \gls{CV} models to make the comparison more uniform, since that variable can change their performance. 
+%Prior to loading the batches, the training dataset was balanced using the Imbalanced Learn library~\cite{ImbalancedLearn2017} and its random oversampling method, since it is a open source implementation of an algorithm that equalizes the proportion of labels in the learning process, avoiding an label unbalance that our experiment design hypothesizes that it could overfit the model to a specific label, which is undesirable.
+Prior to loading the batches, the training dataset was balanced using the Imbalanced Learn library~\cite{ImbalancedLearn2017} and its random oversampling method, since it is a open source implementation of an algorithm that equalizes the proportion of labels in the learning process, avoiding an label unbalance that our experiment design hypothesizes that it could overfit the model to a specific label, which is undesirable.
+\red{Oversampling was applied only to the training partition of each fold, while the early-stopping validation and held-out test subjects were always evaluated on their original, non-oversampled distribution. Thus, the precision and F1-Score reported in Section~\ref{sec:results} reflect performance on \gls{BUTPPG}'s natural imbalance, not an artifact of duplicated test samples. Random oversampling duplicates minority-class (`unreliable') training examples, so it likely makes the classifier more conservative about predicting the majority (`reliable') class, trading precision for recall.}
+The batches were then transformed from 1D signals into 2D images using the projection algorithms of the PyTS library~\cite{PyTS}, which allows the reproducibility of such transformations for being open source.
+Although the signals are now 2D, their width and height might not be compatible with the original network's input layer dimensions, especially considering pre-trained weights. 
+%To address this issue, the PyTorch resize transform was applied to adjust the width and height.
+\red{To address this issue, the PyTorch resize transform was applied to adjust the width and height, using bilinear interpolation. 
+This method was chosen because the projections encode signal information as continuous visual gradients and periodic textures rather than sharp, discrete boundaries. Bilinear interpolation preserves these smooth transitions during resizing, whereas nearest-neighbor interpolation would introduce blocky artifacts that distort the fine-grained patterns the CV models rely on for classification, and higher-order methods such as bicubic interpolation offer limited additional fidelity for this type of content while adding computational cost. Bilinear interpolation is also the default preprocessing convention for ImageNet-pretrained models, keeping the resized projections consistent with the input distribution the pretrained weights were optimized for.}
+Additionally, a new convolutional layer corresponding to the \gls{PMix} method was incorporated.
 
 The \gls{CV} models were trained using a single NVIDIA\texttrademark RTX 3090 TI. For training, our implementation used the Pytorch implementation of the Adam optimization algorithm~\cite{Adam}, which uses the gradients evaluated by the Pytorch autograd engine~\cite{pytorch}. The loss class (which, in our case, is the torch.nn.CrossEntropyLoss, used for being an open source implementation of the cross entropy loss function) backpropagates the gradients based on the model forward pass errors. For the models testing, our implementation used the Sklearn's metrics~\cite{Sklearn}, since they are open source. For model memory measurement, our implementation counted the summation of the size of each parameter and buffer tensors in the \gls{CV} models, while for the non-\gls{CV} models, our implementation used the \texttt{asizeof} function of the Pympler library~\cite{Pympler}. Finally, we describe the inference time measurement, for which our implementation extracted 500 measurement samples. For the non-\gls{CV} models, our implementation used the \texttt{time} method of the Python's time module, from its standard library, to measure two time instants: the moment right before the model testing predictions, when the model is already trained; and the moment right after those predictions. Our implementation evaluates the time interval between those instants to estimate the inference time of the non-\gls{CV} model. For the \gls{CV} models, our implementation marked the time instants by using CUDA events interface provided by Pytorch, while, before measuring, performing 500 iterations to warm-up the \gls{GPU}.
 
@@ -1276,14 +1344,17 @@ The \gls{CV} models were trained using a single NVIDIA\texttrademark RTX 3090 TI
 \section{Results} \label{sec:results}
 
 The results were analyzed considering the prediction performance, i.e., evaluating how effectively different machine learning models, including both vision- and non-vision-based approaches, classify signal samples as either reliable or unreliable. Moreover, following the extensive analysis presented in the subsequent subsections, the top-performing models were also evaluated with respect to memory consumption and inference time.
+%Prediction metrics such as Cohen's $\kappa$, F1-Score, and Precision are shown in the format $\mu \pm \sigma$, where $\mu$ and $\sigma$ represent the mean and standard deviation of the scores across \gls{LOSO} folds.
 Prediction metrics such as Cohen's $\kappa$, F1-Score, and Precision are shown in the format $\mu \pm \sigma$, where $\mu$ and $\sigma$ represent the mean and standard deviation of the scores across \gls{LOSO} folds.
+\red{Given the limited size of the \gls{BUTPPG} subject pool (12 folds), these standard deviations are often substantial. Section~\ref{sec_topmodels} examines this dispersion in detail and traces it to a small number of consistently hard-to-classify subjects rather than to architecture-specific instability.}
 Given the large number of models tested in this research, the analysis was organized into subsections.
-In these subsections, the results are presented using a combined color-and-symbol scheme: values at or below the first quartile are marked with a downward triangle ($\triangledown$) in red, values at or above the third quartile are marked with an upward triangle ($\triangle$) in green, and values within the intermediate range are unmarked and shown in blue. 
+\red{In these subsections, the results are presented using the following symbol scheme: values at or below the first quartile are marked with a downward triangle ($\triangledown$), values at or above the third quartile are marked with an upward triangle ($\triangle$), and values within the intermediate range are unmarked.}
 %In these subsections, the results are presented using a color-coding scheme where red denotes values at or below the first quartile, green highlights results at or above the third quartile, and blue represents values within the intermediate range.
 The experimental analysis is categorized by the \gls{CV} model families listed in Table~\ref{tab:cv_list}, specifically: Transformers, Residual Nets, Mobile-Oriented, Extreme Nets, Efficiency-Oriented, and Diverse. Within each category, the optimal combinations of model variants and projection methods are identified. These results are then compared against top-performing non-\gls{CV} models selected from the Aeon toolkit~\cite{aeon2024}. Finally, the overall superior configurations are determined, and the relative performance of the projection methods is evaluated.
 
 
 \subsection{Analysis by computer vision model family}
+\label{sec_analysis}
  
 %This analysis covers each \gls{CV} model family listed in Table~\ref{tab:cv_list}.
  
@@ -1677,7 +1748,6 @@ ResNet: 50 & GAF & $\triangledown$\,0.510 $\pm$ $\triangledown$\,0.254 & $\trian
 \end{tabular}
     }
 \end{table}
-
 
 
 
@@ -2738,18 +2808,24 @@ WEASEL V2 & $\triangle$\,0.917 $\pm$ $\triangle$\,0.163 & $\triangle$\,0.955 $\p
 
 
 \subsection{Comparison of the top-performing models}
-
+\label{sec_topmodels}
 
 The optimal combinations of models and projections identified in the preceding analyses are summarized in Table~\ref{tab:Averages_of_best models}.
 The top-performing models include the \gls{TDE}, the \gls{RISEC}, and the \mbox{Wide ResNet 100-2} with \gls{PMix}.
 While the \mbox{Wide ResNet} achieved the highest Cohen's $\kappa$ score, it is notable that this model was the second largest in terms of memory usage, as indicated in Table~\ref{tab:Memory_of_best models}.
 Additionally, it did not achieve the highest F1-Score or precision and was the second slowest in terms of inference speed, as shown in Figure~\ref{fig:Time_of_Best Models}.
+\teal{This accuracy-resource trade-off mirrors a broader challenge in computing systems, where large data-intensive transformations must be adapted to the resource envelope of the target platform, as explored for graph search on supercomputing infrastructure by Gan~\cite{Gan2022TPDS}.}
 In contrast, the \gls{TDE} and \gls{RISEC} models excelled in usability and security metrics, including F1-Score and precision.
+
+\red{By examining the viability of WideResNet 101-2, its memory footprint (499.37~MB, Table~\ref{tab:Memory_of_best models}) is nearly $5\times$ that of ResNet 50 with \gls{PMix} (94.05~MB) and roughly $40\times$ that of MNASNet 1.0 with \gls{PMix} (12.42~MB), yet both lighter alternatives reach the same Cohen's $\kappa$ of $0.917\pm0.163$ (Tables~\ref{tab:Averages_of_ResNet} and \ref{tab:Averages_of_MNASNet}) -- only marginally below Wide ResNet's $0.955\pm0.101$, with overlapping standard deviations. Given this small, statistically weak margin relative to the added memory cost, Wide ResNet 101-2 is not a viable choice for memory-constrained deployments such as wearables or embedded edge devices; it is justified only in settings without tight memory budgets, e.g., cloud or edge-server inference.}
 
 \red{It is important to note that the inference times reported in Figure~\ref{fig:Time_of_Best Models} correspond to the full 1D-to-2D pipeline, including the projection transform itself (\gls{GAF}, \gls{MTF}, \gls{RP}, or their aggregation via \gls{PMix}), and not model forward-pass alone. For \gls{PMix}, this includes the cost of computing all four base projections prior to fusion. Consequently, the comparison in Figure~\ref{fig:Time_of_Best Models} already reflects the O(n\textsuperscript{2}) projection overhead relative to the non-projection-based baselines (\gls{TDE}, \gls{RISEC}), which do not incur this cost.}
 
 
 \red{We further examined per-fold variance as an indicator of subject-level generalization. The best-performing configuration (Wide ResNet 101-2 with \gls{PMix}) achieved a Cohen's $\kappa$ of $0.955 \pm 0.101$ across the 12 \gls{LOSO} folds, indicating that performance is not uniform across held-out subjects and that some subjects are harder to generalize to than others. This is consistent with the small subject pool (n=12) and suggests that reported means should be interpreted alongside this dispersion rather than in isolation. Models with both high mean scores and lower $\sigma$ (e.g., TDE, RISEC, Cohen's $\kappa = 0.938 \pm 0.155$) may offer more consistent generalization despite lower peak performance, which is a relevant consideration for deployment robustness rather than benchmark accuracy alone.}
+\red{A plausible contributor to this fold-to-fold dispersion is physical and physiological heterogeneity across subjects, e.g., skin tone, perfusion, finger placement, and motion intensity during the ambulatory recordings, which directly affects the morphology of the acquired \gls{PPG} signal and, consequently, its 2D projections. \gls{BUTPPG} does not provide subject-level demographic or physiological metadata, so we could not stratify the per-fold results by such factors.}
+
+\red{This subject-driven origin is further corroborated by the results themselves: many architecturally unrelated models converge to the exact same $(\mu,\sigma)$ pair for Cohen's $\kappa$. For instance, \gls{ViT} B/16, B/32, L/16, and L/32, ResNet 50, MNASNet 1.0, AlexNet, ShuffleNet V2 $\times0.5$ and $\times1.0$, EfficientNet V2, and several RegNet configurations all achieve $0.917 \pm 0.163$ when combined with \gls{PMix} (and, in one case, \gls{RP}); a similarly recurring value of $0.875 \pm 0.199$ is shared by MobileNet V2, DenseNet 201, ResNet 152, ConvNeXt Tiny, VGG 13, and multiple RegNet variants. Given how much these models differ in depth, parameter count, and design, this convergence indicates that the same one or two held-out subjects are consistently misclassified across models, rather than the standard deviation reflecting model-specific instability. In short, the reported $\sigma$ is largely a property of the \gls{BUTPPG} subject pool under \gls{LOSO} evaluation, not of the classifiers themselves.}
 
 \red{This performance gap between projection-based \gls{CV} models and strong 1D baselines (Table~\ref{tab:Averages_of_best models}) is consistent with the properties of the projections themselves: GAF/GADF/GASF encode pairwise angular relationships across the full signal, \gls{RP} captures recurrence and self-similarity structure, and \gls{MTF} encodes first-order transition dynamics between quantile states.
 These representations expose global and structural signal properties not directly accessible to models operating on the raw 1D time axis, which may explain the observed gains. We note this as an interpretation grounded in the projections' known mathematical properties rather than a mechanism verified through model interpretability analysis, which we identify as future work (Section~\ref{sec:Limitations}).}
@@ -2921,7 +2997,16 @@ WiResNet: 101-2 & \purpole{PMix} & \textbf{$\triangle$\,0.955} $\pm$ \textbf{$\t
 
 
 
+\subsubsection{Architecture-projection interaction}
 
+\red{Beyond the per-family results in Section~\ref{sec_analysis}, a consistent pattern emerges regarding which architectural properties benefit most from \gls{PMix} relative to a single projection such as \gls{RP}.
+Transformer-based models achieve their best scores predominantly with \gls{PMix} rather than \gls{GAF} or \gls{MTF} alone.
+Self-attention computes pairwise interactions across the entire input, which aligns naturally with the global, all-pairs encoding already present in \gls{RP} and \gls{GAF} (Section~\ref{sec_rp} and \ref{sec_gaf}), and with PMix's fusion of multiple such global encodings into a single input. 
+This may explain why these architectures extract comparatively little additional benefit from \gls{MTF}, whose transition-probability encoding (Section~\ref{sec_mtf}) is comparatively local and discretized.}
+
+\red{Among residual networks (Tables~\ref{tab:Averages_of_ResNet}, \ref{tab:Averages_of_ResNeXt}, and \ref{tab:Averages_of_WideResNet}), the higher-capacity variants (ResNet 50, 101, and Wide ResNet 101-2) achieved their best scores with \gls{PMix}, while the shallower ResNet 18 and 34 performed comparably or better with \gls{RP} alone. Convolutional layers integrate information across channels through learned filters, so a model with more capacity may be better positioned to learn a useful combination of PMix's four fused projections, whereas shallower networks may lack the capacity to fully exploit this additional channel information without overfitting, given the limited training data.}
+
+\red{Conversely, mobile-oriented and lightweight architectures (MobileNet V2/V3, ShuffleNet V2, SqueezeNet) showed more mixed results between \gls{PMix} and \gls{RP}, with several variants achieving their best precision or F1-Score. These architectures rely on depthwise-separable or grouped convolutions specifically to reduce cross-channel computation, which may limit their ability to fully integrate the complementary information \gls{PMix} provides across its four channels, unlike standard convolutions in larger networks.}
 
 
 
@@ -2963,20 +3048,21 @@ While early stopping was employed to mitigate overfitting, future research shoul
 
 
 \section{Conclusions}
-\label{sec:Limitations}
+\label{sec:conclusions}
 
 
 
 This study evaluated a signal quality assessment framework for \gls{PPG} signals using 1D-to-2D projections and computer vision architectures.
 The results demonstrate that the proposed \gls{PMix} fusion strategy provides a more comprehensive spatial encoding of signal morphology than individual techniques, consistently appearing among the top-performing configurations.
 While the combination of \gls{PMix} and Wide ResNet achieved superior Cohen's $\kappa$ scores compared to baseline time series classifiers, conventional 1D models maintained higher F1-scores and precision scores with significantly lower computational overhead.
+\red{However, this accuracy gain over lighter \gls{PMix} combinations, such as \mbox{ResNet 50} or \mbox{MNASNet 1.0}, is marginal and falls within overlapping standard deviations, while Wide ResNet's memory footprint is up to $40\times$ larger (Section~\ref{sec_topmodels}). We therefore do not consider Wide ResNet a viable choice for on-device deployment and recommend the lighter alternatives when memory is constrained.}
+
 
 The findings suggest that while projection-based methods are highly accurate, their memory requirements currently favor remote healthcare environments over direct deployment on resource-constrained wearable devices.
 A primary limitation of this work remains the exclusive reliance on the \gls{BUTPPG} dataset, which is currently the only publicly available resource for this task.
 The small sample size and lack of diverse clinical conditions, such as cardiac arrhythmias, restrict the generalizability of the results.
 
-Future research will focus on the development of novel datasets to facilitate robust cross-dataset validation and more extensive benchmarking against specialized algorithms. 
-dditionally, implementation refinements involving optimized augmentation and low-level profiling will be explored to further enhance the efficiency of the proposed framework.
+Future research will focus on the development of novel datasets to facilitate robust cross-dataset validation and more extensive benchmarking against specialized algorithms. Additionally, implementation refinements involving optimized augmentation and low-level profiling will be explored to further enhance the efficiency of the proposed framework.
 
 
 
@@ -3016,6 +3102,8 @@ During the preparation of this work the authors used ChatGPT\texttrademark and G
 \expandafter\ifx\csname href\endcsname\relax
   \def\href#1#2{#2} \def\path#1{#1}\fi
 
+
+
 \bibitem{atheromas}
 T.~Thenappan, J.~A. Raza, A.~Movahed,
   \href{https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1540-8175.2007.00568.x}{Review:
@@ -3040,10 +3128,27 @@ C.~S. Kwok, W.~E. Moody, \href{https://doi.org/10.1177/17539447231216318}{The
   {\path{doi:10.1177/17539447231216318}}.
 \newline\urlprefix\url{https://doi.org/10.1177/17539447231216318}
 
+
+\bibitem{xie2026plantar}
+E.~Xie, Z.~Zhao, W.~Yang, X.~Li, L.~Qi, M.~Gao, Y.~Cao, S.~Fan, Y.~Pan, S.~Gao,
+\teal{A plantar multi-parameter stimulation-feedback quantitative modeling framework for post-stroke gait rehabilitation},
+Biomedical Signal Processing and Control 116 (2026) 109461.
+\newblock \href {https://doi.org/10.1016/j.bspc.2026.109461}
+  {\path{doi:10.1016/j.bspc.2026.109461}}.
+
+
 \bibitem{van2024smart}
 E.~{van Weenen}, Smart wearables in healthcare, in: Dimensions of Intelligent
   Analytics for Smart Digital Health Solutions, Chapman and Hall/CRC, 2024, pp.
   23--61.
+
+\bibitem{inoue2024wrist}
+Y.~Inoue, Y.~Kuroda, Y.~Yamanoi, Y.~Yabuki, H.~Yokoi,
+\teal{Development of Wrist Separated Exoskeleton Socket of Myoelectric Prosthesis
+  Hand for Symbrachydactyly},
+Cyborg and Bionic Systems 5 (2024) 0141.
+\newblock \href {https://doi.org/10.34133/cbsystems.0141}
+  {\path{doi:10.34133/cbsystems.0141}}.
 
 \bibitem{aouedi2024survey}
 O.~Aouedi, T.~H. Vu, A.~Sacco, D.~C. Nguyen, K.~Piamrat, G.~Marchetto, Q.~V.
@@ -3075,10 +3180,40 @@ F.~Scardulla, G.~Cosoli, S.~Spinsante, A.~Poli, G.~Iadarola, R.~Pernice,
   {\path{doi:https://doi.org/10.1016/j.measurement.2023.113150}}.
 \newline\urlprefix\url{https://www.sciencedirect.com/science/article/pii/S0263224123007145}
 
+
+
+\bibitem{peng2025magnetically}
+Q.~Peng, J.~Huang, C.~Li, M.~Jiang, C.~Huang, J.~Luo, H.~Li, T.~Yin, M.~Cai,
+  S.~Fu, G.~Ma, Z.~Liu, T.~Xu,
+\teal{Magnetically Actuated Soft Electrodes for Multisite Bioelectrical Monitoring}
+  of Ex Vivo Tissues,
+Cyborg and Bionic Systems 6 (2025) 0434.
+\newblock \href {https://doi.org/10.34133/cbsystems.0434}
+  {\path{doi:10.34133/cbsystems.0434}}.
+
+
+
+\bibitem{ou2024detecting}
+J.~Ou, N.~Li, H.~He, J.~He, L.~Zhang, N.~Jiang,
+\teal{Detecting muscle fatigue among community-dwelling senior adults with shape
+  features of the probability density function of sEMG},
+Journal of NeuroEngineering and Rehabilitation 21~(1) (2024) 196.
+\newblock \href {https://doi.org/10.1186/s12984-024-01497-5}
+  {\path{doi:10.1186/s12984-024-01497-5}}.
+
+\bibitem{lucafo2023signal}
+G.~D. Lucafo, P.~Freitas, R.~Lima, G.~da~Luz, R.~Bispo, P.~Rodrigues, F.~Cabello, and O.~Penatti, ``Signal quality assessment of photoplethysmogram signals using hybrid rule-and learning-based models,'' Journal of Health Informatics, vol.~15, no.~Especial, 2023.
+
+\bibitem{zhan2025differences}
+X. Zhan, Z. Zhou, Y. Liu, N.~J. Cecchi, M. Hajiahamemar, M.~M. Zeineh, G.~A. Grant, D. Camarillo,
+\teal{Differences between two maximal principal strain rate calculation schemes in traumatic brain analysis with in-vivo and in-silico datasets},
+Journal of Biomechanics 179 (2025) 112456.
+doi:https://doi.org/10.1016/j.jbiomech.2024.112456.
+
 \bibitem{butppg}
 A.~Nemcova, E.~Vargova, R.~Smisek, L.~Marsanova, L.~Smital, M.~Vitek,
   \href{https://onlinelibrary.wiley.com/doi/abs/10.1155/2021/3453007}{Brno
-  university of technology smartphone ppg database (but ppg): Annotated dataset
+  university of technology smartphone PPG database (BUTPPG): Annotated dataset
   for ppg quality assessment and heart rate estimation}, BioMed Research
   International 2021~(1) (2021) 3453007.
 \newblock \href
@@ -3339,6 +3474,9 @@ T.~Pereira, K.~Gadhoumi, M.~Ma, X.~Liu, R.~Xiao, R.~A. Colorado, K.~J. Keenan,
 \newblock \href {https://doi.org/10.1109/JBHI.2019.2909065}
   {\path{doi:10.1109/JBHI.2019.2909065}}.
 
+
+
+
 \bibitem{arrhythmia-4}
 T.~Pereira, C.~Ding, K.~Gadhoumi, N.~Tran, R.~A. Colorado, K.~Meisel, X.~Hu,
   \href{https://dx.doi.org/10.1088/1361-6579/ab5b84}{Deep learning approaches
@@ -3377,6 +3515,17 @@ J.~Chen, K.~Sun, Y.~Sun, X.~Li, Signal quality assessment of ppg signals using
   Biology Society (EMBC), 2021, pp. 1153--1156.
 \newblock \href {https://doi.org/10.1109/EMBC46164.2021.9630758}
   {\path{doi:10.1109/EMBC46164.2021.9630758}}.
+
+
+\bibitem{zhang2026standnet}
+R.~Zhang, X.~Guo, Y.~Pan, S.~Gao,
+\teal{STAND-Net: A Spiking Temporal Attention autoeNcoDer Network for Efficient EEG
+  Artifact Removal},
+IEEE Journal of Biomedical and Health Informatics (2026) 1--14.
+\newblock \href {https://doi.org/10.1109/JBHI.2026.3670141}
+  {\path{doi:10.1109/JBHI.2026.3670141}}.
+
+
 
 \bibitem{deep-learning-1}
 E.~K. Naeini, I.~Azimi, A.~M. Rahmani, P.~Liljeberg, N.~Dutt,
@@ -3435,6 +3584,15 @@ E.~K. Naeini, F.~Sarhaddi, I.~Azimi, P.~Liljeberg, N.~Dutt, A.~M. Rahmani,
   Comput. Healthcare 4~(4) (nov 2023).
 \newblock \href {https://doi.org/10.1145/3616019} {\path{doi:10.1145/3616019}}.
 \newline\urlprefix\url{https://doi.org/10.1145/3616019}
+
+\bibitem{chen2026eeg}
+L.~R. Chen, S.~J. Wen, Y.~K. Tang, Y.~D. Ma, H.~Q. Wang, M.~W. Geda,
+  Brain power mapping with optimized deep learning for EEG-based pilot
+  fatigue detection, Biomedical Signal Processing and Control 114 (2026)
+  109284.
+\newblock \href {https://doi.org/10.1016/j.bspc.2025.109284}
+  {\path{doi:10.1016/j.bspc.2025.109284}}.
+
 
 \bibitem{vitaldb-dataset}
 H.~C. Lee, C.~W. Jung,
@@ -3536,6 +3694,28 @@ A.~S. L.~O. Campanharo, M.~I. Sirer, R.~D. Malmgren, F.~M. Ramos, L.~A.~N.
 \newblock \href {https://doi.org/10.1371/journal.pone.0023378}
   {\path{doi:10.1371/journal.pone.0023378}}.
 \newline\urlprefix\url{https://doi.org/10.1371/journal.pone.0023378}
+
+
+\bibitem{lin2026rprnn}
+H.~Lin, C.~Pan, Q.~Zhang, S.~Wang, Y.~Zhang, S.~Qiao, J.~Wang,
+\teal{Optical-Flow-Guided Recursive Prediction-Refinement Neural Network for
+  Particle Image Velocimetry}, IEEE Transactions on Instrumentation and
+  Measurement 75 (2026) 1--16.
+\newblock \href {https://doi.org/10.1109/TIM.2026.3670571}
+  {\path{doi:10.1109/TIM.2026.3670571}}.
+
+
+\bibitem{gan2025graphservice}
+X. Gan,
+\teal{GraphService: Topology-aware Constructor for Large-scale Graph Applications},
+ACM Transactions on Architecture and Code Optimization 22 (1) (2025) 1--24.
+doi:10.1145/3689341.
+
+\bibitem{gan2025tianhegraph}
+X. Gan,
+\teal{TianheGraph: Topology-aware Graph Processing},
+ACM Transactions on Architecture and Code Optimization 22 (3) (2025) 1--24.
+doi:10.1145/3750450.
 
 \bibitem{ImageNet}
 J.~Deng, W.~Dong, R.~Socher, L.~J. Li, K.~Li, L.~Fei-Fei, Imagenet: A
@@ -3964,6 +4144,12 @@ I.~Radosavovic, R.~P. Kosaraju, R.~Girshick, K.~He, P.~Dollár, Designing
   pp. 10425--10433.
 \newblock \href {https://doi.org/10.1109/CVPR42600.2020.01044}
   {\path{doi:10.1109/CVPR42600.2020.01044}}.
+
+
+% Add to bibliography
+\bibitem{Gan2022TPDS}
+X.~Gan, \teal{TianheGraph: Customizing Graph Search for Graph500 on Tianhe Supercomputer}, IEEE Transactions on Parallel and Distributed Systems (2022). doi:10.1109/TPDS.2021.3100785.
+
 
 \bibitem{NetAdapt}
 T.~J. Yang, A.~G. Howard, B.~Chen, X.~Zhang, A.~Go, M.~Sandler, V.~Sze,
