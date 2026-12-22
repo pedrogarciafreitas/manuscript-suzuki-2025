@@ -1,0 +1,17 @@
+# Revision experiments (tested with Python 3.11, torch 2.x / torchvision 0.2x)
+torch>=2.0
+torchvision>=0.15
+pyts>=0.12
+aeon>=0.9
+optuna>=3.0
+imbalanced-learn>=0.11
+scikit-learn>=1.2
+numpy
+pandas
+matplotlib
+wfdb
+pympler
+psutil
+tabulate
+# only for the deep-learning 1D classifiers of the 'families' set (CNN, FCN, InceptionTime, ...):
+# tensorflow

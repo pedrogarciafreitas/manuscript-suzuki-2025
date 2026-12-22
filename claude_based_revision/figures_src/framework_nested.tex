@@ -1,0 +1,65 @@
+% Nested leave-one-subject-out protocol for ONE outer fold (replaces framework.png).
+% Compile:  pdflatex framework_nested.tex   ->  framework_nested.pdf
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,fit,backgrounds,calc}
+\begin{document}
+\sffamily\footnotesize
+\begin{tikzpicture}[x=1mm, y=1mm,
+  box/.style={draw, rounded corners=2pt, align=center, execute at begin node={\hyphenpenalty=10000}, inner sep=2.5pt, minimum height=9mm, fill=white},
+  data/.style={box, fill=black!6, text width=33mm},
+  test/.style={box, fill=orange!15, draw=orange!70!black},
+  sel/.style={box, fill=blue!6, draw=blue!60!black, text width=54mm},
+  fitbox/.style={box, fill=green!7, draw=green!45!black, text width=54mm},
+  arr/.style={-{Stealth[length=2mm]}, thick},
+  darr/.style={-{Stealth[length=2mm]}, thick, densely dashed, red!70!black},
+  lab/.style={font=\scriptsize\itshape, fill=white, inner sep=1pt},
+  grp/.style={dashed, rounded corners, inner sep=3.5mm},
+]
+% ---------------- data and outer split (left column)
+\node[data] (db) at (0,0) {BUT PPG\\12 subjects, 48 recordings};
+\node[data] (pool) at (0,-24) {outer-training pool\\11 subjects (44 recordings)};
+\node[test, text width=33mm] (test) at (0,-62) {outer test subject $k$\\(4 recordings)};
+\draw[darr] (db) -- (pool);
+\draw[darr] (db.west) -- ++(-4,0) |- (test.west);
+\node[lab, align=left, anchor=west] at ($(db.west)+(-3,-12)$) {leave one\\subject out};
+
+% ---------------- 1. learning-rate search
+\node[sel] (lrsplit) at (62,-10) {inner split: 9 training / 2 validation subjects};
+\node[sel] (optuna) at (62,-24) {Optuna (TPE, median pruner), $\le$\,50 trials:\\project $\rightarrow$ oversample $\rightarrow$ train\\(Adam, early stopping)\\objective: validation accuracy};
+\node[sel] (lr) at (62,-38) {selected learning rate, frozen for fold $k$};
+\draw[arr] (lrsplit) -- (optuna);
+\draw[arr] (optuna) -- (lr);
+\begin{scope}[on background layer]
+  \node[grp, draw=blue!60!black, fit=(lrsplit)(optuna)(lr)] (g1) {};
+\end{scope}
+\node[font=\scriptsize\bfseries, text=blue!60!black, anchor=south west] at (g1.north west) {1.\ learning-rate search};
+
+% ---------------- 2. final fit
+\node[fitbox] (fitsplit) at (128,-10) {split: 8 training / 3 validation subjects};
+\node[fitbox] (train) at (128,-24) {project $\rightarrow$ oversample (training only)\\$\rightarrow$ train with the frozen learning rate;\\early stopping on the 3 validation subjects};
+\node[fitbox] (model) at (128,-38) {model of the best validation epoch};
+\draw[arr] (fitsplit) -- (train);
+\draw[arr] (train) -- (model);
+\begin{scope}[on background layer]
+  \node[grp, draw=green!45!black, fit=(fitsplit)(train)(model)] (g2) {};
+\end{scope}
+\node[font=\scriptsize\bfseries, text=green!45!black, anchor=south west] at (g2.north west) {2.\ final fit};
+
+% ---------------- pool -> both stages, lr -> fit
+\draw[darr] (pool.east) -- (25,-24) |- (lrsplit.west);
+\draw[darr] (25,-10) |- (25,9) -| ($(g2.north)+(8,0)$);
+\draw[arr] (lr.east) -- ($(lr.east)!0.5!(lr.east-|g2.west)$) |- (train.west);
+
+% ---------------- 3. evaluation and pooling
+\node[test, text width=50mm] (eval) at (128,-62) {3.\ evaluate once on the outer test subject\\$\rightarrow$ 4 out-of-fold predictions};
+\draw[arr] (model) -- (eval);
+\draw[darr] (test.east) -- (eval.west);
+\node[box, fill=black!6, text width=50mm] (pooled) at (128,-80) {48 out-of-fold predictions per model:\\fold-wise $\mu\pm\sigma$, pooled metrics with\\subject-cluster bootstrap intervals};
+\draw[arr] (eval) -- node[lab, right] {after all 12 folds} (pooled);
+
+\node[font=\scriptsize, align=left, text width=62mm, anchor=north west] at (-17,-73)
+ {1D classifiers skip the projection and step 1 and are fitted on the same 8 training subjects.
+  Dashed red arrows: data from BUT PPG. No recording of the outer test subject enters steps 1 or 2.};
+\end{tikzpicture}
+\end{document}

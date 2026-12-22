@@ -4,6 +4,11 @@
 doc/
 doc/*
 elsarticle-template-num.pdf
+revised_manuscript.pdf
+claude_based_revision/revision_results
+claude_based_revision/revision_results/*
+claude_based_revision/revision_results_smoke
+claude_based_revision/revision_results_smoke/*
 
 ### LaTeX ###
 ## Core latex/pdflatex auxiliary files:
