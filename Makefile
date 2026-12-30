@@ -18,12 +18,12 @@ build: $(PROJECT).tex
 .PHONY: clean
 clean:
 	@echo "--- Cleaning intermediate files ---"
-	rm -f $(PROJECT).aux $(PROJECT).log $(PROJECT).toc $(PROJECT).out \
-	      $(PROJECT).bbl $(PROJECT).blg $(PROJECT).dvi \
-	      $(PROJECT).lof $(PROJECT).lot \
-	      $(PROJECT).idx $(PROJECT).ilg $(PROJECT).ind \
-	      $(PROJECT).gls $(PROJECT).glo $(PROJECT).ist \
-	      $(PROJECT).acn $(PROJECT).acr $(PROJECT).alg \
-	      $(PROJECT).glg $(PROJECT).run.xml $(PROJECT).synctex.gz \
-	      $(PROJECT).glsdefs
-	rm -f $(PROJECT).pdfmake 
+	rm -f *.aux *.log *.toc *.out \
+	      *.bbl *.blg *.dvi \
+	      *.lof *.lot \
+	      *.idx *.ilg *.ind \
+	      *.gls *.glo *.ist \
+	      *.acn *.acr *.alg \
+	      *.glg *.run.xml *.synctex.gz \
+	      *.glsdefs
+	rm -f *.pdfmake 
