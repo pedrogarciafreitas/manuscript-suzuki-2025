@@ -1367,7 +1367,7 @@ This method was chosen because the projections encode signal information as cont
 Additionally, a new convolutional layer corresponding to the \gls{PMix} method was incorporated.
 %\blue{The projection parameters passed to PyTS (embedding dimension, time delay and threshold of the RP; sample range and method of the GASF/GADF; number of quantile bins and strategy of the MTF), the signal length, the native and resized image sizes, and the normalisation applied before and after PMix are listed in Table~\ref{tab:app_projection} (\ref{app:impl}).}
 
-The \gls{CV} models were trained using a single NVIDIA\texttrademark~RTX 3090 Ti. For training, our implementation used the PyTorch implementation of the Adam optimization algorithm~\cite{Adam}, which uses the gradients evaluated by the PyTorch autograd engine~\cite{pytorch}. The loss class (\texttt{torch.nn.CrossEntropyLoss}, an open-source implementation of the cross-entropy loss) backpropagates the gradients of the errors of the forward pass. For testing, our implementation used the scikit-learn metrics~\cite{Sklearn}, which are open source. \teal{The storage, memory and latency values of Section~\ref{sec:resources} were measured with the common methodology of Section~\ref{sec:metrics}; the measurements of the previous version of this paper, which were not like-for-like across the two model families, are no longer reported.}
+The \gls{CV} models were trained using a single NVIDIA\texttrademark~RTX 3090 TI. For training, our implementation used the PyTorch implementation of the Adam optimization algorithm~\cite{Adam}, which uses the gradients evaluated by the PyTorch autograd engine~\cite{pytorch}. The loss class (\texttt{torch.nn.CrossEntropyLoss}, an open-source implementation of the cross-entropy loss) backpropagates the gradients of the errors of the forward pass. For testing, our implementation used the scikit-learn metrics~\cite{Sklearn}, which are open source. \teal{The storage, memory and latency values of Section~\ref{sec:resources} were measured with the common methodology of Section~\ref{sec:metrics}; the measurements of the previous version of this paper, which were not like-for-like across the two model families, are no longer reported.}
 
 
 
@@ -3373,7 +3373,7 @@ Entries were checked against the released code.}
   Learning-rate search & Optuna, default TPE sampler and median pruner, at most 50 trials (completed or pruned), log-uniform on $[10^{-5},10^{-1}]$, objective validation accuracy (9/2 subjects in the nested protocol) \\
   Oversampling & imbalanced-learn \texttt{RandomOverSampler} (default strategy), training indices only, drawn once per fit; 1D and vision models alike \\
   Random seeds & none fixed in the original code; re-run: master seed 2025; derived seeds (NumPy \texttt{SeedSequence}) stored in the released fold logs \\
-  Hardware & NVIDIA GeForce RTX 3090 Ti; CPU AMD Ryzen Threadripper 1950X 16-Core Processor (32 logical cores); RAM 93.8~GB; OS Rocky Linux 10.3 (Red Quartz) (kernel 6.12.0-264.25.1.el10\_3.x86\_64) \\
+  Hardware & NVIDIA GeForce RTX 3090 TI; CPU AMD Ryzen Threadripper 1950X 16-Core Processor (32 logical cores); RAM 93.8~GB; OS Rocky Linux 10.3 (Red Quartz) (kernel 6.12.0-264.25.1.el10\_3.x86\_64) \\
   Software versions & PyTorch 2.16.0+cu132, torchvision 0.29.2+cu132, pyts 0.14.2, aeon 1.7.0, imbalanced-learn 0.14.2, Optuna 5.1.0, scikit-learn 1.9.1 (Python 3.12.16, CUDA 13.2) \\
   Convention for $\sigma$ & sample standard deviation (ddof = 1), consistent with the reported values \\
   \bottomrule
