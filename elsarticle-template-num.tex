@@ -355,17 +355,17 @@ This process, termed \glsfirst{SQA}, is responsible for classifying which segmen
 \subsection{Problem description}
 \label{sec:problem}
 
-Historically, \gls{ECG} and \gls{PPG} are the two most prevalent methods for evaluating the cardiac activity and heart rate monitoring.
+Historically, \gls{ECG} and \gls{PPG} have been the two most prevalent methods for evaluating cardiac activity and monitoring heart rate.
 The \gls{ECG} has long been considered the clinical gold standard for monitoring heart rate and diagnosing cardiovascular conditions. 
 It monitors the electrical impulses responsible for myocardial contractions through electrodes attached to the skin, usually positioned on the chest and limbs.
 While \gls{ECG} is the clinical standard, its requirement for surface electrodes and stable skin contact makes it less suitable for continuous monitoring in unconstrained environments.
 Conversely, \gls{PPG} offers a more convenient approach for monitoring cardiorespiratory status under these unconstrained scenarios.
-\gls{PPG} employs compact optical sensors and a light source to detect variations in skin color caused by blood flow following each heartbeat. The \gls{PPG} measures the blood flow rate in tissues (e.g. wrist), influenced by the heart's pumping action, making it particularly effective for peripheral circulation monitoring, especially with wrist-worn or finger-mounted devices. Since both \gls{ECG} and \gls{PPG} gauge cardiovascular and circulatory parameters, they are interconnected, as depicted in Figure~\ref{fig:ecg_and_ppg}. The similarity in the signal periods of both methods suggests that either can be used to analyze metrics such as the \gls{IBI}. Additionally, Figure~\ref{fig:ecg_and_ppg} emphasizes the reference points often utilized to assess health indicators related to blood pressure, oxygen saturation, and more.
+\gls{PPG} employs compact optical sensors and a light source to detect variations in skin color caused by blood flow following each heartbeat. The \gls{PPG} measures the blood flow rate in tissues (e.g., the wrist), influenced by the heart's pumping action, making it particularly effective for peripheral circulation monitoring, especially with wrist-worn or finger-mounted devices. Since both \gls{ECG} and \gls{PPG} gauge cardiovascular and circulatory parameters, they are interconnected, as depicted in Figure~\ref{fig:ecg_and_ppg}. The similarity in the signal periods of both methods suggests that either can be used to analyze metrics such as the \gls{IBI}. Additionally, Figure~\ref{fig:ecg_and_ppg} emphasizes the reference points often utilized to assess health indicators related to blood pressure, oxygen saturation, and more.
 Consequently, \gls{PPG} emerges as a viable alternative to \gls{ECG}, particularly in unconstrained scenarios.
 \begin{figure}[t!]
     \centering
     \includegraphics[width=\columnwidth]{ecg_ppg_signals.pdf}
-    \caption{Inter-beat interval estimation using RR interval from \gls{ECG} and the corresponding peak-to-peak (PP) interval from \gls{PPG}.}
+    \caption{Inter-beat interval estimation using the RR interval from \gls{ECG} and the corresponding peak-to-peak (PP) interval from \gls{PPG}.}
     \label{fig:ecg_and_ppg}
 \end{figure} 
 \begin{figure}[t!]
@@ -406,7 +406,7 @@ For instance, Stehle~\cite{origins-3} proposed an algorithm in the 1980s to obje
 Several conclusions from that era remain relevant to contemporary clinical \gls{SQA}, particularly the inherent subjectivity of human quality assessment.
 This subjectivity underscores the critical importance of rigorous dataset labeling to ensure that \gls{SQA} algorithms are evaluated against a consistent and representative ground truth.
 
-Following the 20th century, \gls{SQA} for physiological signals gained significant traction, with a proliferation of studies emerging in the early 2000s. 
+In the early 2000s, \gls{SQA} for physiological signals gained significant traction, with a proliferation of studies. 
 For example, Wang et al. \cite{2000s-1} proposed an \gls{ECG} \gls{SQA} method based on the area differences between distinct QRS complexes, utilizing cumulative histogram comparisons across various \gls{ECG} leads.
 Subsequently, Li et al. \cite{2000s-2} introduced a combination of multiple quality indices and \gls{HR} for \gls{ECG} evaluation.
 In a different approach, Deshmane et al. \cite{2000s-3} utilized thresholding based on Hjorth parameters~\cite{hjorth-parameters} to assess \gls{PPG} signal quality. Furthermore, Zhang et al. \cite{2000s-4} developed an \gls{ABP} quality metric based on \gls{EDSS} and \gls{SESS} features.
@@ -417,7 +417,7 @@ Among the variety of physiological signals, the \gls{ECG} remains the most promi
 Consequently, \gls{SQA} methodologies for \gls{ECG} signals are extensively documented.
 For instance, Naseri et al. \cite{ecg-2} proposed two distinct features to estimate a classification-based \gls{SQI} for multi-channel \gls{ECG} data.
 The first feature evaluates whether two energy-based indices, measured in decibels, fall within a predefined admissible range.
-The second feature utilizes a \gls{FFNN} to reconstruct a randomly selected target lead from the derivatives of all available leads and the reconstructed signal is then compared to the original via correlation analysis to assess signal integrity.
+The second feature utilizes a \gls{FFNN} to reconstruct a randomly selected target lead from the derivatives of all available leads, and the reconstructed signal is then compared to the original via correlation analysis to assess signal integrity.
 
 
 Beyond foundational studies, various specialized features have been developed for \gls{ECG} \gls{SQA}.
@@ -431,11 +431,11 @@ Collectively, these methodologies demonstrate the technical diversity of \gls{EC
 In addition to the established relevance of the \gls{ECG}, the use of \gls{PPG} as a diagnostic alternative has gained significant traction, with related publications increasing by 176\% between 2013 and 2023 \cite{ppg-1}.
 However, the susceptibility of \gls{PPG} to noise necessitates robust \gls{SQA} methodologies.
 For instance, Li et al. \cite{ppg-2} utilized \gls{DTW} to quantify signal disparity relative to an established template.
-This \gls{SQI}, alongside auxiliary metrics, was processed through both a \gls{MLP} and a heuristic rule-based function to determine a final quality score, achieving a peak accuracy of 95.2\% using the MIMIC II dataset as benchmark.
+This \gls{SQI}, alongside auxiliary metrics, was processed through both a \gls{MLP} and a heuristic rule-based function to determine a final quality score, achieving a peak accuracy of 95.2\% using the MIMIC II dataset as a benchmark.
 Similarly, Papini et al. \cite{ppg-3} demonstrated that comparing individual heartbeats to a \gls{DTW} barycenter template yields predictive values exceeding 95\% across two public datasets. These findings suggest that high predictive accuracy is attainable for \gls{PPG} \gls{SQA} tasks using template-based comparisons.
 
 
-According to Such~\cite{such2007motion}, \gls{SQA} methods in biomedical signals generally fall into two categories: single-parameter and multiparameter approaches.
+According to Such~\cite{such2007motion}, \gls{SQA} methods for biomedical signals generally fall into two categories: single-parameter and multiparameter approaches.
 Unlike single-parameter methods, multiparameter techniques utilize additional sensors that provide information related to the motion or the \gls{PPG} itself.
 Examples of these additional sensors include accelerometers~\cite{nabavi2020robust, tuauctan2015characterization} and optical source-detector pairs with peak responses beyond the red-infrared wavelength spectrum~\cite{zhang2019motion}.
 Some studies generate reference noise signals internally from the impaired \gls{PPG} segments, reducing the need for extra hardware~\cite{ram2011novel, raghuram2016use}.
@@ -444,8 +444,8 @@ Nevertheless, using measured or synthetic reference signals for detecting contam
 Beyond its high computational and mathematical complexity, this approach may require extended convergence times to reach an optimal solution.
 
 
-In contrast to the aforementioned techniques, \gls{SQA} methods that do not rely on measured or synthetic reference signals (i.e. referenceless methods) may be better suited for wearable, real-time applications, since they eliminate the need for additional data collection and processing.
-In this context, \gls{ML} has made significant strides in this area by enabling the classification of \gls{PPG} signals into ``reliable'' or ``unreliable'' based on the extraction of distinguishing information and the recognition of complex patterns, either automatically or with minimal human involvement~\cite{janiesch2021machine}. 
+In contrast to the aforementioned techniques, \gls{SQA} methods that do not rely on measured or synthetic reference signals (i.e., referenceless methods) may be better suited for wearable, real-time applications, since they eliminate the need for additional data collection and processing.
+In this context, \gls{ML} has made significant strides by enabling the classification of \gls{PPG} signals into ``reliable'' or ``unreliable'' based on the extraction of distinguishing information and the recognition of complex patterns, either automatically or with minimal human involvement~\cite{janiesch2021machine}. 
 
 
 The \gls{PPG} \gls{SQA} literature encompasses both supervised and unsupervised learning paradigms.
@@ -461,7 +461,7 @@ On the other hand, unsupervised learning paradigms omit ground-truth labels duri
 While this provides the model with less explicit information, it ensures independence from specialist guidance and inherent human biases. 
 Although supervised methods predominate in \gls{SQA} research, several unsupervised approaches have demonstrated significant efficacy.
 For instance, Roy et al.~\cite{ppg-sqa-4} proposed a self-organizing map that utilizes entropy and statistical features, achieving 92.01\% accuracy in ternary classification on a private dataset.
-Similarly, Mahmoudzadeh et al. \cite{ppg-sqa-5} employed an elliptical envelope algorithm to process time and frequency domain features, attaining F1-scores of 97\% and 93\% for intra- and inter-subject testing, respectively.
+Similarly, Mahmoudzadeh et al. \cite{ppg-sqa-5} employed an elliptical envelope algorithm to process time- and frequency-domain features, attaining F1-scores of 97\% and 93\% for intra- and inter-subject testing, respectively.
 Furthermore, hybrid architectures can facilitate semi-supervised learning.
 Feli et al. \cite{ppg-sqa-6} utilized a one-class \gls{SVM} trained exclusively on ``reliable'' samples.
 This semi-supervised approach outperformed rule-based, unsupervised, and deep learning methods, reaching a 99\% F1-score on a private dataset.
@@ -475,11 +475,11 @@ Consequently, arrhythmic signals may be erroneously rejected as unreliable, pote
 To address this, Pereira et al. \cite{arrhythmia-2} utilized a private dataset containing \gls{AF} cases to evaluate 40 features previously established in the literature. By employing these features within an \gls{SVM} framework, they achieved an average accuracy exceeding 94\%, significantly outperforming existing methodologies.
 These results demonstrate that incorporating diverse feature sets and training models on datasets inclusive of arrhythmic cases significantly improves the detection of these specific signal types.
 
-In sequence, two studies adopted a similar approach to the one mentioned in the past paragraph to attack the arrhythmia problem.
+Subsequently, two studies adopted an approach similar to the one described in the previous paragraph to address the arrhythmia problem.
 In the first study, Pereira et al. \cite{arrhythmia-3} fed several features to three classifiers: \gls{SVM}, \gls{KNN} and decision trees.
-Similarly to their previous study, experiments on a private dataset demonstrated that the \gls{SVM} was the best of all classifiers and it obtained above 95\% surpassing the methods of other studies.
-A following study by Pereira et al. \cite{arrhythmia-4} expanded this comparison by incorporating \gls{DL} models alongside the \gls{SVM} framework.
-This research contemplated both one-dimensional (1D) and bidimensional (2D) \gls{DL} models, where the 1D models processed raw signals and the 2D models utilized Cartesian plot images.
+As in their previous study, experiments on a private dataset showed that the \gls{SVM} was the best of all classifiers, with an accuracy above 95\%, surpassing the methods of other studies.
+A subsequent study by Pereira et al. \cite{arrhythmia-4} expanded this comparison by incorporating \gls{DL} models alongside the \gls{SVM} framework.
+This research considered both one-dimensional (1D) and two-dimensional (2D) \gls{DL} models, where the 1D models processed raw signals and the 2D models utilized Cartesian plot images.
 Experiments on private data containing \gls{AF} instances revealed that the ResNet18 model achieved a peak accuracy of 98.5\%.
 These results underscore the potential of deep learning architectures to surpass conventional methods even in the presence of arrhythmic events.
 The following section provides a more comprehensive review of deep learning applications in the \gls{SQA} literature.
@@ -540,8 +540,8 @@ The following section provides a more comprehensive review of deep learning appl
         \label{fig:projections:ShortTimeFFT}
     }\\
 
-       \caption[A signal and its various projection obtained by several methods.]{
-           A signal~\subref{fig:projections:signal} and its various projection obtained by several methods. They are: 
+       \caption[A signal and its projections obtained by several methods.]{
+           A signal~\subref{fig:projections:signal} and its projections obtained by several methods. They are: 
            \subref{fig:projections:GramianAngularFieldDifference}~Gramian Angular Difference Field~\cite{gaf-mtf-1}, 
            \subref{fig:projections:GramianAngularFieldSummation}~Gramian Angular Summation Field~\cite{gaf-mtf-1}, 
            \subref{fig:projections:MarkovTransitionField}~Markov Transition Field~\cite{gaf-mtf-1} and 
@@ -573,15 +573,15 @@ Furthermore, high-quality datasets provide the necessary resources for these mod
 % These architectures also necessitate large volumes of data for optimal parameter optimization.
 % Nevertheless, the potential for \gls{DL} to provide the accuracy and robustness required for clinical applications justifies its investigation in the \gls{SQA} domain.
 Despite these advantages, \gls{DL} models function as black boxes that lack interpretability regarding the specific reasons for a given quality score.
-These architectures also necessitate large volumes of data for optimal parameter optimization.
+These architectures also require large volumes of data for parameter optimization.
 Nevertheless, the potential for \gls{DL} to provide the accuracy and robustness required for clinical applications justifies its investigation in the \gls{SQA} domain.
 
 
 In this context, several studies have proposed 1D \gls{CNN} architectures that process raw input signals directly.
 For instance, Naeini et al. \cite{deep-learning-1} designed a 1D \gls{CNN} to extract a binary \gls{SQI} and achieved an 85\% F1-score for the ``reliable'' class using a private dataset comprising data from three different devices.
 Similarly, Zanelli et al. \cite{deep-learning-2} utilized a custom 1D \gls{CNN} to evaluate the impact of transfer learning.
-Their methodology involved initially training the model on a primary dataset where it reached 99.8\% accuracy followed by fine-tuning on two additional private databases. 
-This procedure yielded accuracies of 93\% and 81\% on the subsequent datasets respectively.
+Their methodology involved initially training the model on a primary dataset where it reached 99.8\% accuracy, followed by fine-tuning on two additional private databases. 
+This procedure yielded accuracies of 93\% and 81\% on the subsequent datasets, respectively.
 Notably, the model trained exclusively on the second database achieved a lower accuracy of 86\% compared to the transfer learning approach.
 These results indicate that 1D \glspl{CNN} can achieve high accuracy in \gls{SQA} while demonstrating the feasibility of transferring learned features across disparate databases to enhance performance.
 
@@ -597,10 +597,10 @@ Consequently, integrating 1D \glspl{CNN} with heuristic rules can provide specif
 
 Beyond the aforementioned 1D \glspl{CNN}, various alternative \gls{DL} architectures have been explored for \gls{PPG} \gls{SQA}.
 For instance, Gao et al. \cite{deep-learning-4} proposed a \gls{LSTM} \gls{SQA} that generates a quality index for each individual signal point.
-Their experiments involved labeling private dataset by applying blind source separation to derive high- and low-quality components from raw \gls{PPG} signals.
+Their experiments involved labeling a private dataset by applying blind source separation to derive high- and low-quality components from raw \gls{PPG} signals.
 This model achieved competitive accuracy relative to baseline \glspl{SQI} while remaining computationally efficient for real-time inference.
 Another approach combines a stacked denoising autoencoder with an \gls{MLP} as demonstrated by Roy et al.~\cite{deep-learning-5}.
-This architecture achieved 95\% accuracy on a private dataset outperforming several baseline classifiers.
+This architecture achieved 95\% accuracy on a private dataset, outperforming several baseline classifiers.
 Additionally, Naeini et al. \cite{deep-learning-6} evaluated 2D \glspl{CNN} by transforming signals into images using \glspl{GAF}. Although three different 2D \gls{CNN} models achieved scores exceeding 90\% for accuracy and F1-score, a proposed 1D \gls{CNN} outperformed all 2D variants.
 Consequently, while multiple architectures yield competitive results, the application of 2D \glspl{CNN} has garnered significant interest within the last decade.
 
@@ -614,7 +614,7 @@ Consequently, while multiple architectures yield competitive results, the applic
 Several studies in the literature propose transforming input signals into two-dimensional images for processing via \gls{CV} models.
 Figure \ref{fig:literature_projections} illustrates representative examples of these transformations.
 For instance, Chen et al. \cite{imaging-1} utilized 2D \glspl{CNN} to classify \glspl{SQI} based on short-time Fourier transform spectrograms.
-By annotating the VitalDB database \cite{vitaldb-dataset}, they achieved a peak accuracy of 98.3\% which outperformed four selected baseline models.
+By annotating the VitalDB database \cite{vitaldb-dataset}, they achieved a peak accuracy of 98.3\%, which outperformed four selected baseline models.
 Alternatively, Chatterjee et al. \cite{imaging-2} transformed \gls{PPG} signals into quantum pattern recognition images for quality assessment.
 This methodology achieved an accuracy of 98.3\% on the University of Queensland vital signs dataset \cite{queensland-dataset} using custom labels.
 While this approach outperformed both baseline and standard \gls{DL} methods, the lack of publicly available quality labels presents significant reproducibility challenges.
@@ -642,9 +642,9 @@ This work addresses that gap by evaluating various time-series methods to provid
 
 This paper introduces a quality assessment framework for \gls{PPG} signals and offers the following contributions.
 First, it presents \gls{PMix}, a lightweight learnable fusion layer that stacks four established time-series projections -- \gls{GASF}, \gls{GADF}, \gls{MTF} and \gls{RP} -- into a \blue{multi-representation projection tensor} and reduces it, through a pointwise ($1\times1$) convolution, to the three channels expected by ImageNet-pretrained backbones. This allows the relative contribution of each projection to be learned jointly with the downstream classification objective \teal{instead of being fixed a priori}.
-\red{We use a $1\times1$ convolution as an adapter that leaves the pretrained backbone untouched, together with an empirical assessment of whether it helps: Section~\ref{sec:fusion_relation} relates \gls{PMix} to a plain four-channel stem, and Section~\ref{sec:ablation_fusion} compares the strongest single projection, simple channel stacking, fixed equal-weight averaging and learnable \gls{PMix} under identical folds and training procedure.}
+\red{We use a $1\times1$ convolution as an adapter that leaves the pretrained backbone untouched, and we assess empirically whether it helps: Section~\ref{sec:fusion_relation} relates \gls{PMix} to a plain four-channel stem, and Section~\ref{sec:ablation_fusion} compares the strongest single projection, simple channel stacking, fixed equal-weight averaging and learnable \gls{PMix} under identical folds and training procedure.}
 \teal{The working hypothesis behind \gls{PMix} is that fusing complementary projections yields a richer representation than any single projection. This is tested, not assumed.}
-Second, this work evaluates the methodology across a diverse range of \gls{CV} models to identify which architectures best complement time-series matrix embeddings, addressing a scope that is rarely explored in existing literature.
+Second, this work evaluates the methodology across a diverse range of \gls{CV} models to identify which architectures best complement time-series matrix embeddings, addressing a scope that is rarely explored in the existing literature.
 Third, the study investigates the application of transfer learning using the ImageNet dataset within the \gls{SQA} domain.
 Finally, to address the lack of transparency in the field, all experiments utilize the publicly available \gls{BUTPPG} dataset~\cite{butppg}.
 This favors reproducibility and establishes a benchmark for future comparative studies.
@@ -669,12 +669,12 @@ The aggregation of these distinct projections is defined here as \gls{PMix}.
 \label{sec_rp}
 
 The \gls{RP} method was introduced by Eckmann et al.~\cite{rp-1} to visualize the fundamental properties and recurrence behaviors of time series data.
-Since its inception, the application of \gls{RP} has expanded across various domains including earth sciences, finance, engineering, and physics~\cite{rp-2}.
+Since its inception, the application of \gls{RP} has expanded across various domains, including earth sciences, finance, engineering, and physics~\cite{rp-2}.
 Within the life sciences, researchers have utilized \gls{RP} to identify pathological states such as Parkinson's disease~\cite{rp-3}, epileptic seizures~\cite{rp-4}, fetal hypoxia~\cite{rp-5}, and Alzheimer's disease~\cite{rp-6}.
 Given its demonstrated efficacy in cardiological signal processing, \gls{RP} represents a robust tool for assessing the quality of physiological signals in the context of \gls{SQA}.
 
 
-The \gls{RP} represents the occurrence of recurrences between the phase space values of time instant pairs. For this end, the first step is to embed the time series $X=\{x_1,x_2,...,x_n\}$, with $ x_i \in \mathbb{R}$ and $n \in \mathbb{N}$ samples, into a phase space, creating a new time series $S=\{\vec{s_1},\vec{s_2},...,\vec{s_m}\}$, with $ \vec{s_i} \in \mathbb{R}^d$ and $m \in \mathbb{N}$ elements. We can employ the time delays method to represent each element $\vec{s_i}$ of this new sequence $S$ as follows:
+The \gls{RP} represents the occurrence of recurrences between the phase space values of time instant pairs. To this end, the first step is to embed the time series $X=\{x_1,x_2,...,x_n\}$, with $ x_i \in \mathbb{R}$ and $n \in \mathbb{N}$ samples, into a phase space, creating a new time series $S=\{\vec{s_1},\vec{s_2},...,\vec{s_m}\}$, with $ \vec{s_i} \in \mathbb{R}^d$ and $m \in \mathbb{N}$ elements. We can employ the time delays method to represent each element $\vec{s_i}$ of this new sequence $S$ as follows:
 \begin{equation}
     \vec{s_i} = (x_i, x_{i + \tau}, x_{i + 2\cdot \tau} ..., x_{i + (d-1) \cdot \tau}),
 \end{equation}   
@@ -715,8 +715,8 @@ where $d \in \mathbb{N}$ is the dimension and $\tau \in \mathbb{N}$ is the time 
         \label{fig:method:rp:unthresholded}
     }
 
-    \caption{\subref{fig:methodology:signal} Example of artificial signal, where the variable $t$ represents the time instant and $f(t)$ denotes the signal magnitude. 
-    \subref{fig:phase_space_A} encodes the illustrated signal in the time delay phase space without temporal information. Its parameters are dimension $d=2$ and delay $\tau=\RPDelay$. \subref{fig:phase_space_B} is almost the same but with the recurrences represented by red lines $\vec{s_i} - \vec{s_j}$ that links the pair of near points that have a distance below $\varepsilon=\RPThreshold$.
+    \caption{\subref{fig:methodology:signal} Example of an artificial signal, where the variable $t$ represents the time instant and $f(t)$ denotes the signal magnitude. 
+    \subref{fig:phase_space_A} encodes the illustrated signal in the time delay phase space without temporal information. Its parameters are dimension $d=2$ and delay $\tau=\RPDelay$. \subref{fig:phase_space_B} is almost the same but with the recurrences represented by red lines $\vec{s_i} - \vec{s_j}$ that link pairs of nearby points whose distance is below $\varepsilon=\RPThreshold$.
     \subref{fig:method:rp:thresholded} displays the thresholded recurrence plot where binary values indicate proximal points, whereas \subref{fig:method:rp:unthresholded} presents the unthresholded version representing the continuous distance matrix.
     }
     \label{fig:phase_space}
@@ -724,13 +724,13 @@ where $d \in \mathbb{N}$ is the dimension and $\tau \in \mathbb{N}$ is the time 
 
 
 
-Subsequently, a recurrence matrix $RP_{m \times m}$ is constructed where each element $RP_{i,j} \in \{0,1\}$ the occurrence of a recurrence between a pair of points $\left(\vec{s_i},\vec{s_j}\right)$ within the phase space $S$. We can represent this concept by measuring the distance $||\vec{s_i} - \vec{s_j}||$ between the points of the pair and verifying if it is smaller than a threshold $\varepsilon \in \mathbb{R}$, as the following equation:
+Subsequently, a recurrence matrix $RP_{m \times m}$ is constructed where each element $RP_{i,j} \in \{0,1\}$ indicates the occurrence of a recurrence between a pair of points $\left(\vec{s_i},\vec{s_j}\right)$ within the phase space $S$. We can represent this concept by measuring the distance $||\vec{s_i} - \vec{s_j}||$ between the points of the pair and verifying whether it is smaller than a threshold $\varepsilon \in \mathbb{R}$, as in the following equation:
 %\begin{equation}
 $
     RP_{i,j} = \mathcal{H}(\varepsilon - ||\vec{s_i} - \vec{s_j}||),
 $
 %\end{equation}
-where $\mathcal{H}: \mathbb{R} \mapsto \{0,1\}$ is the Heaviside function. Alternatively, we can produce an unthresholded version $RP'_{m \times m}$ by attributing to each cell $RP'_{i,j} \in \mathbb{R}$ the points distance:
+where $\mathcal{H}: \mathbb{R} \mapsto \{0,1\}$ is the Heaviside function. Alternatively, we can produce an unthresholded version $RP'_{m \times m}$ by assigning to each cell $RP'_{i,j} \in \mathbb{R}$ the distance between the points:
 %\begin{equation}
 $
 RP'_{i,j} = ||\vec{s_i} - \vec{s_j}||.
@@ -742,7 +742,7 @@ $RP$ and $RP'$ are illustrated in Figures~\ref{fig:method:rp:thresholded} and \r
 \begin{figure}[t!]
     \centering
 
-    \subfigure[Example of a signal represented in polar coordinate.]{
+    \subfigure[Example of a signal represented in polar coordinates.]{
         \includegraphics[width=0.9\columnwidth, trim={4cm 4cm 4cm 4cm}, clip]{polar.png}
         \label{fig:methodology:polar}
     }
@@ -755,7 +755,7 @@ $RP$ and $RP'$ are illustrated in Figures~\ref{fig:method:rp:thresholded} and \r
         \frame{\includegraphics[width=0.47\columnwidth]{GramianAngularSummationField.png}}
         \label{fig:method:gaf:gasf}
     } 
-    \caption{The example signal corresponding \acrlong{GADF} \subref{fig:method:gaf:gadf} and \acrlong{GASF} \subref{fig:method:gaf:gasf}.}
+    \caption{The \acrlong{GADF} \subref{fig:method:gaf:gadf} and \acrlong{GASF} \subref{fig:method:gaf:gasf} of the example signal.}
     \label{fig:method:gaf}
 \end{figure}
 
@@ -767,7 +767,7 @@ $RP$ and $RP'$ are illustrated in Figures~\ref{fig:method:rp:thresholded} and \r
 \subsection{Gramian Angular Field}
 \label{sec_gaf}
 
-The work of Wang and Oates~\cite{gaf-mtf-1} introduced the \gls{GAF} method. This method, in summary, encodes the signal into angular relationships between pair of points. The first step to do this is to convert the signal $X=\{x_1,x_2,\cdots,x_n\}$, with $x_i \in \mathbb{R}$, $n \in \mathbb{N}$ samples, and time instants $\{t_1,t_2,...,t_n\}$, into a polar coordinate series $P=\{p_1,p_2,\cdots,p_n\}$ with $p_i \in \mathbb{R}$. One manner to do that is to associate the time $i \in \mathbb{N}$ to the radius $r_i \in \mathbb{R}$ and the value $x_i \in \mathbb{R}$ to the angle by the inverse of the cosine as follows:
+The work of Wang and Oates~\cite{gaf-mtf-1} introduced the \gls{GAF} method. This method, in summary, encodes the signal into angular relationships between pairs of points. The first step to do this is to convert the signal $X=\{x_1,x_2,\cdots,x_n\}$, with $x_i \in \mathbb{R}$, $n \in \mathbb{N}$ samples, and time instants $\{t_1,t_2,...,t_n\}$, into a polar coordinate series $P=\{p_1,p_2,\cdots,p_n\}$ with $p_i \in \mathbb{R}$. One way to do this is to associate the time $i \in \mathbb{N}$ to the radius $r_i \in \mathbb{R}$ and the value $x_i \in \mathbb{R}$ to the angle by the inverse of the cosine as follows:
 \begin{align}
 \begin{split}
     p_i(r_i, \phi_i) & = f_{\sphericalangle}(t_i, x_i) \\
@@ -795,11 +795,11 @@ The second step is to construct the temporal relationship matrix. We can achieve
             & = x_i \cdot x_j - \sqrt{1 - x_i^2} \cdot \sqrt{1 - x_j^2}, \label{eq:gasf:algebraic}
 \end{split}
 \end{align}
-where \gls{GASF} is the final matrix. Due to the inversibility of the $arccos$ function, it is possible to express that calculation without trigonometric operations, as expressed by the equality \ref{eq:gasf:algebraic}. Thus, we can calculate \gls{GASF} using matrix operations, as follows:  
+where \gls{GASF} is the final matrix. Due to the invertibility of the $\arccos$ function, it is possible to express that calculation without trigonometric operations, as expressed by the equality \ref{eq:gasf:algebraic}. Thus, we can calculate \gls{GASF} using matrix operations, as follows:  
 \begin{equation}
     \text{GASF} = X^T \cdot X - \sqrt[\circ 2]{\mathds{1}-X^{\circ 2}}^T \cdot \sqrt[\circ 2]{\mathds{1}-X^{\circ 2}},
 \end{equation}
-where $M^{\circ 2}$ and $\sqrt[\circ 2]{M}$ represents the element-wise square power and square root of the matrix $M$, respectively, and $\mathds{1}$ is a matrix in which all elements are $1$. The other method is analogous, but uses the sine of the difference of the pairs of angles, constructing the following matrix $\text{GADF}_{n \times n}$:
+where $M^{\circ 2}$ and $\sqrt[\circ 2]{M}$ represent the element-wise square power and square root of the matrix $M$, respectively, and $\mathds{1}$ is a matrix in which all elements are $1$. The other method is analogous, but uses the sine of the difference of the pairs of angles, constructing the following matrix $\text{GADF}_{n \times n}$:
 \begin{align}
 \begin{split}
     \text{GADF}_{i,j} & = \sin(\phi_i - \phi_j) \\
@@ -807,7 +807,7 @@ where $M^{\circ 2}$ and $\sqrt[\circ 2]{M}$ represents the element-wise square p
         & = \sqrt{1 - x_i^2} \cdot x_j - x_i \cdot \sqrt{1 - x_j^2},  \label{eq:gadf:algebraic}
 \end{split}
 \end{align}
-Also similarly, by the equality \ref{eq:gadf:algebraic}, we can express \gls{GADF} by matrix operations:
+Similarly, by the equality \ref{eq:gadf:algebraic}, we can express \gls{GADF} by matrix operations:
 \begin{equation}
     \text{GADF} = \sqrt[\circ 2]{\mathds{1} - X^{\circ 2}}^T \cdot X - X^T \cdot \sqrt[\circ 2]{\mathds{1} - X^{\circ 2}}.
 \end{equation}
@@ -825,7 +825,7 @@ Figure~\ref{fig:method:gaf} illustrates the \gls{GASF} and \gls{GADF} representa
         \includegraphics[width=0.46\textwidth, trim={2em 3em 2em 4em}, clip]{QuantileBins.png} 
         \label{fig:method:mtf_signals}
     }
-    \subfigure[MTF transitions Markov chain.]{
+    \subfigure[Markov chain of the MTF transitions.]{
         \includegraphics[width=0.28\textwidth, trim={1em 1em 1em 1em}, clip]{MarkovChain.pdf}
         \label{fig:method:markov_chain}
     }
@@ -842,7 +842,7 @@ Figure~\ref{fig:method:gaf} illustrates the \gls{GASF} and \gls{GADF} representa
 \subsection{Markov Transition Field}
 \label{sec_mtf}
 
-Wang and Oates~\cite{gaf-mtf-1} proposed the \gls{MTF} as well, based on a signal to graph mapping of Campanharo et al.~\cite{mtf-1}. In fact, that mapping is the first step of this method. We map the signal $X=\{x_1,x_2,...,x_n\}$, with $x_i \in \mathbb{R}$, to a graph $G=(N,W)$, with nodes set $N$ and edges weights adjacency matrix $W$. Its nodes $N$ corresponds to $m \in \mathbb{N}$ quantile bins $Q_i \subseteq \{x_i | i \in \{1,2,...,n\}\}$, that is, $|Q_1|=|Q_2|=...=|Q_n|$ and, $\forall q_1 \in Q_1, \forall q_2 \in Q_2, ..., \forall q_n \in Q_n$, we have that $q_1 \leq q_2 \leq ... \leq q_n$. In other words, those quantiles bins separate the signal $X$ into bands $Q_i$ with equal amount of samples $x_i$. Figure~\ref{fig:method:mtf_signals} pictures this concept for the example signal. The other graph component, its edges, are directed and corresponds to the probability of a sample $x_{k+1}$, consecutive to a uniformly randomly chosen sample of a certain quantile $x_k \in Q_i$ (must have a consecutive), belonging to a certain quantile $Q_j$. Those edges are akin to transitions of first-order Markov chains, since the probabilities summation of the transitions that sources from a state is always equal to $100\%$.
+Wang and Oates~\cite{gaf-mtf-1} proposed the \gls{MTF} as well, based on a signal-to-graph mapping by Campanharo et al.~\cite{mtf-1}. In fact, that mapping is the first step of this method. We map the signal $X=\{x_1,x_2,...,x_n\}$, with $x_i \in \mathbb{R}$, to a graph $G=(N,W)$, with node set $N$ and weighted adjacency matrix $W$. Its nodes $N$ correspond to $m \in \mathbb{N}$ quantile bins $Q_i \subseteq \{x_i | i \in \{1,2,...,n\}\}$, that is, $|Q_1|=|Q_2|=...=|Q_n|$ and, $\forall q_1 \in Q_1, \forall q_2 \in Q_2, ..., \forall q_n \in Q_n$, we have that $q_1 \leq q_2 \leq ... \leq q_n$. In other words, these quantile bins separate the signal $X$ into bands $Q_i$ with an equal number of samples $x_i$. Figure~\ref{fig:method:mtf_signals} pictures this concept for the example signal. The other graph component, its edges, are directed and correspond to the probability of a sample $x_{k+1}$, consecutive to a uniformly randomly chosen sample of a certain quantile $x_k \in Q_i$ (must have a consecutive), belonging to a certain quantile $Q_j$. Those edges are akin to transitions of first-order Markov chains, since the probabilities of the transitions that originate from a state always sum to $100\%$.
 
 The adjacency matrix $W_{m \times m}$ can be expressed as:  
 \begin{equation}
@@ -894,13 +894,13 @@ Figure~\ref{fig:method:mtf} pictures the final result of the method applied to t
 \subsection{VisionPPG: Computer vision using projection mix}
 \label{sec:vpmix}
 
-Each of these projections, taken individually, captures only a partial view of the signal's structure and consequently has specific limitations for \gls{SQA}. \gls{RP} encodes recurrence and self-similarity between phase-space points but discards absolute amplitude and directionality, making it insensitive to distortions that alter signal scale without disrupting recurrence patterns. \gls{GAF} encode global angular relationships between all pairs of samples, which requires rescaling the signal to $[-1,1]$ and folds distinct amplitude values onto the same angular position, discarding fine-grained amplitude information in the process. \gls{MTF} discretizes the signal into quantile bins before encoding transition probabilities which preserves statistical transition dynamics but sacrifices the exact amplitude values within each bin, as reflected in its probabilistic, non-exact reconstruction. Because \gls{PPG} artifacts manifest at different scales and through different mechanisms, ranging from macro-scale baseline wander to micro-scale high-frequency noise and localized motion artifacts (Figure~\ref{fig:method:noises}), a single projection is unlikely to expose all of these patterns simultaneously. This motivates fusing complementary projections into a single representation, rather than relying on any one projection in isolation.
+Each of these projections, taken individually, captures only a partial view of the signal's structure and consequently has specific limitations for \gls{SQA}. \gls{RP} encodes recurrence and self-similarity between phase-space points but discards absolute amplitude and directionality, making it insensitive to distortions that alter signal scale without disrupting recurrence patterns. \gls{GAF} encodes global angular relationships between all pairs of samples, which requires rescaling the signal to a bounded range ($[0,1]$ in our implementation) and folds distinct amplitude values onto the same angular position, discarding fine-grained amplitude information in the process. \gls{MTF} discretizes the signal into quantile bins before encoding transition probabilities, which preserves statistical transition dynamics but sacrifices the exact amplitude values within each bin, as reflected in its probabilistic, non-exact reconstruction. Because \gls{PPG} artifacts manifest at different scales and through different mechanisms, ranging from macro-scale baseline wander to micro-scale high-frequency noise and localized motion artifacts (Figure~\ref{fig:method:noises}), a single projection is unlikely to expose all of these patterns simultaneously. This motivates fusing complementary projections into a single representation, rather than relying on any one projection in isolation.
 
 The fundamental objective of signal projection methods is to map the morphological properties and temporal dynamics of a signal into distinct visual patterns.
 This concept is highly applicable to the assessment of signal quality.
 Figure~\ref{fig:method:noises} illustrates the influence of various noise types on the visual characteristics of these projections.
 Notably, the presence of low-frequency or high-frequency interference tends to produce macro-scale or micro-scale structures, respectively.
-For instance, baseline wander manifests as a limited number of large-scale structures while high-frequency noise generates fine, granular patterns.
+For instance, baseline wander manifests as a limited number of large-scale structures, while high-frequency noise generates fine, granular patterns.
 Furthermore, localized noise often creates cross-like artifacts in the projection space as shown in the local noise column of Figure~\ref{fig:method:noises}.
 The sensitivity of these projections is also evident in the presence of Gaussian or impulsive noise. Gaussian noise tends to preserve high-level structural features while obscuring finer details, whereas impulsive noise generates distinct vertical and horizontal lines.
 Consequently, these projections are suitable for \gls{SQI} estimation using computer vision models because they represent noise characteristics as discernible visual features that these architectures are designed to identify.
@@ -986,19 +986,19 @@ Consequently, these projections are suitable for \gls{SQI} estimation using comp
         \label{fig:input_layer}
     }
 
-    \caption{Components of VisionPPG. The whole pipeline is illustrated in \subref{fig:method}, while \subref{fig:input_layer} depicts the four-channel of projection mix is convolved with a $1 \times 1$ convolution filter to produce the three-channel input layer used in the \gls{CV} classifier.}
+    \caption{Components of VisionPPG. The whole pipeline is illustrated in \subref{fig:method}, while \subref{fig:input_layer} depicts how the four-channel projection mix is convolved with a $1 \times 1$ convolution filter to produce the three-channel input layer of the \gls{CV} classifier.}
     \label{fig:visionppg}
 \end{figure}
 
 \teal{Each projection captures distinct signal features, and the four projections are therefore stacked into a single multi-channel tensor.}
-\blue{We call this tensor \gls{PMix}. Strictly speaking it is a multi-representation tensor and not a hyperspectral image: its channels are heterogeneous mathematical transforms of the same time series, not spectral bands.}
+\blue{We call this tensor \gls{PMix}. Strictly speaking, it is a multi-representation tensor and not a hyperspectral image: its channels are heterogeneous mathematical transforms of the same time series, not spectral bands.}
 The \gls{PMix} framework assigns each projection to a specific channel of the input layer, which is subsequently processed via a pointwise convolution operation using a $1 \times 1$ kernel. Formally, the input tensor $T_{in}$ with dimensions $p \times n \times m$ is constructed by stacking $p$ projections $\{M_1, M_2, \dots, M_p\}$ of identical dimensions $n \times m$ such that $T_{in_{k,i,j}} = M_{k_{i,j}}$ \blue{(in all experiments $p=4$: GASF, GADF, MTF and RP)}. This tensor is then transformed into a mixed representation $T_{mix}$ of dimensions $q \times n \times m$ \blue{($q=3$ in all experiments)} as follows:
 \begin{equation}
     \label{eq:pmix_tin}
     T_{mix_{k,i,j}} = \mathcal{A}\left(\sum_{l=1}^{p} T_{in_{l,i,j}} \cdot w_{k,l} + b_k\right),
 \end{equation}
 \blue{where $w_{k,l} \in \mathbb{R}$ is the weight connecting input channel $l$ to output channel $k$, and $b_k$ and $\mathcal{A}$ are an optional bias and activation. As in any standard convolution, the $q\times p$ weights are shared across all spatial positions $(i,j)$ and do not depend on them; equivalently, $T_{mix}^{(i,j)} = \mathcal{A}(W\,T_{in}^{(i,j)} + b)$ with $W\in\mathbb{R}^{q\times p}$.}
-The term $\mathcal{A}: \mathbb{R} \to \mathbb{R}$ represents an activation function\blue{. \emph{In all our experiments $\mathcal{A}$ is the identity and no bias is used} ($b=0$): the layer is \texttt{Conv2d(4, 3, kernel\_size=1, bias=False)} and has $qp=12$ learnable weights, initialised with the PyTorch default (i.i.d.\ uniform on $[-1/\sqrt{p},1/\sqrt{p}]=[-0.5,0.5]$). No normalisation is applied to the projections before fusion, and none after it, in particular no ImageNet mean/standard-deviation normalisation (Table~\ref{tab:app_projection}).} This relationship can be expressed in terms of the input projections as follows:
+The term $\mathcal{A}: \mathbb{R} \to \mathbb{R}$ represents an activation function\blue{. \emph{In all our experiments $\mathcal{A}$ is the identity and no bias is used} ($b=0$): the layer is \texttt{Conv2d(4, 3, kernel\_size=1, bias=False)} and has $qp=12$ learnable weights, initialized with the PyTorch default (i.i.d.\ uniform on $[-1/\sqrt{p},1/\sqrt{p}]=[-0.5,0.5]$). No normalization is applied to the projections before fusion, and none after it, in particular no ImageNet mean/standard-deviation normalization (Table~\ref{tab:app_projection}).} This relationship can be expressed in terms of the input projections as follows:
 \begin{equation}
     \label{eq:mix}
     T_{mix_{k,i,j}} = \mathcal{A}\left(\sum_{l=1}^{p} M_{l,i,j} \cdot w_{k,l} + b_k\right).
@@ -1011,10 +1011,10 @@ Furthermore, this process may incorporate a resizing step to ensure compatibilit
 
 \label{sec:fusion_relation}
 \red{
-  \subsubsection{Relation to a four-channel stem.} Because PMix relies on a standard $1\times1$ convolution, its novelty is limited, and it is worth stating what it adds. Let $K\in\mathbb{R}^{C\times q\times h\times w}$ be the kernel of the first convolutional layer of a pretrained backbone. In our experiments $\mathcal{A}$ is the identity and there is no bias, so PMix followed by that layer is \emph{exactly} equivalent (also at zero-padded borders) to a single four-channel convolution with kernel $K'_{c,l}=\sum_{k=1}^{q}K_{c,k}\,w_{k,l}$. PMix, as implemented, is thus a four-channel stem whose channel mixing has rank at most $q=3$ and which is initialised from the pretrained filters, so that the backbone itself is unchanged. It has no more expressive power than a four-channel stem: any difference between PMix and channel stacking can only come from the initialisation and from the rank-3 factorisation of the first-layer kernel (a nonlinear $\mathcal{A}$ or a bias, which we did not use, would add expressive power). Whether PMix improves on (i) stacking the four projections in a four-channel stem, whose fourth input slice has no pretrained counterpart, and on (ii) a fixed equal-weight average therefore cannot be taken for granted. It is an empirical question, addressed in Section~\ref{sec:ablation_fusion}.}
+  \subsubsection{Relation to a four-channel stem.} Because PMix relies on a standard $1\times1$ convolution, its novelty is limited, and it is worth stating what it adds. Let $K\in\mathbb{R}^{C\times q\times h\times w}$ be the kernel of the first convolutional layer of a pretrained backbone. In our experiments $\mathcal{A}$ is the identity and there is no bias, so PMix followed by that layer is \emph{exactly} equivalent (also at zero-padded borders) to a single four-channel convolution with kernel $K'_{c,l}=\sum_{k=1}^{q}K_{c,k}\,w_{k,l}$. PMix, as implemented, is thus a four-channel stem whose channel mixing has rank at most $q=3$ and which is initialized from the pretrained filters, so that the backbone itself is unchanged. It has no more expressive power than a four-channel stem: any difference between PMix and channel stacking can only come from the initialization and from the rank-3 factorization of the first-layer kernel (a nonlinear $\mathcal{A}$ or a bias, which we did not use, would add expressive power). Whether PMix improves on (i) stacking the four projections in a four-channel stem, whose fourth input slice has no pretrained counterpart, or on (ii) a fixed equal-weight average therefore cannot be taken for granted. It is an empirical question, addressed in Section~\ref{sec:ablation_fusion}.}
 
 
-Based on the \gls{PMix} projection method, this work proposes an \gls{SQA} framework as illustrated in Figure~\ref{fig:method}. The process begins by transforming the signal into four distinct projections using the aforementioned \gls{GAF}, \gls{MTF}, and \gls{RP} algorithms. These projections are subsequently integrated into an aggregated tensor by assigning each to a specific channel of a newly defined input layer. This multi-channel layer serves as the input for a computer vision model initialized with weights pre-trained on the ImageNet dataset~\cite{ImageNet}. Finally, the model performs binary classification, \blue{labelling the input as high or low quality according to the BUTPPG criterion defined in Section~\ref{sec:setup} (heart-rate interpretability)}.
+Based on the \gls{PMix} projection method, this work proposes an \gls{SQA} framework as illustrated in Figure~\ref{fig:method}. The process begins by transforming the signal into four distinct projections using the aforementioned \gls{GAF}, \gls{MTF}, and \gls{RP} algorithms. These projections are subsequently integrated into an aggregated tensor by assigning each to a specific channel of a newly defined input layer. This multi-channel layer serves as the input for a computer vision model initialized with weights pre-trained on the ImageNet dataset~\cite{ImageNet}. Finally, the model performs binary classification, \blue{labeling the input as high or low quality according to the BUTPPG criterion defined in Section~\ref{sec:setup} (heart-rate interpretability)}.
 
 
 
@@ -1041,10 +1041,10 @@ Specifically, the researchers recorded the subject's index finger while it cover
 Because signal quality labels in \gls{BUTPPG} are derived from a binary expert-agreement threshold rather than a continuous or graded scale, the \gls{SQA} task is formulated here as binary classification. This choice is dictated by the available ground truth rather than an inherent limitation of the proposed \gls{PMix} representation, which could in principle support regression and ordinal quality outputs given suitably annotated data.
 %The Figure \ref{fig:butppg_samples} shows examples of the results of such a sequence of procedures.  
 
-The data acquisition process involved 48 \gls{PPG} recordings collected from 12 subjects with each participant providing four distinct measurements.
-These recordings were obtained under two specific conditions including a static seated position and an ambulatory walking state.
-The static condition typically yielded high-quality signals whereas the ambulatory state was prone to motion artifacts and lower quality recordings.
-Because the walking condition was performed only once per subject, approximately 25\% of the dataset is categorized as low-quality.
+The data acquisition process involved 48 \gls{PPG} recordings collected from 12 subjects, with each participant providing four distinct measurements.
+These recordings were obtained under two conditions: a static seated position and an ambulatory walking state.
+The static condition typically yielded high-quality signals, whereas the ambulatory state was prone to motion artifacts and lower-quality recordings.
+Because the walking condition was performed only once per subject, approximately 25\% of the dataset is categorized as low quality.
 Consequently, the dataset exhibits a class imbalance that was addressed through specific mitigation techniques during the experimental phase.
 The 12 subjects were balanced by sex (6 female, 6 male), aged between 21 and 61 years (mean 36, median 24 years)~\cite{butppg}.
 The original database documentation does not report pre-existing cardiac conditions or arrhythmias for this cohort, and recruitment appears to reflect a generally healthy volunteer population rather than a clinically diagnosed one.
@@ -1139,7 +1139,7 @@ Table~\ref{tab:cv_list} lists all the \gls{CV} models involved in our experiment
 
 \begin{table}[t]
     \centering
-    \caption{Neural architectures considered as computer vision classifier.}
+    \caption{Neural architectures considered as computer vision classifiers.}
     \adjustbox{max width=\columnwidth}{
     \begin{tabular}{llcc}
         \toprule    
@@ -1183,8 +1183,8 @@ Finally, \gls{SwinTV2} introduces architectural refinements to enhance training 
 
 \subsubsection{Residual nets}
 
-ResNet introduced residual connections which consist of links between non-adjacent layers that bypass intermediate processing stages to mitigate the vanishing gradient problem~\cite{ResNet}.
-In this paper, we evaluated two significant architectural variations including Wide ResNet and ResNeXt.
+ResNet introduced residual connections, which consist of links between non-adjacent layers that bypass intermediate processing stages to mitigate the vanishing gradient problem~\cite{ResNet}.
+In this paper, we evaluated two significant architectural variations: Wide ResNet and ResNeXt.
 Wide ResNet enhances the original framework by increasing the number of channels per block to provide an alternative to increasing network depth~\cite{WideResNet}.
 In contrast, ResNeXt employs a multipath approach that aggregates parallel transformations through an additive operation~\cite{ResNeXt}.
 Rather than focusing solely on width and depth, ResNeXt introduces cardinality as an additional enhancement dimension.
@@ -1192,7 +1192,7 @@ Rather than focusing solely on width and depth, ResNeXt introduces cardinality a
 \subsubsection{Mobile Nets}
 
 Mobile-oriented models are defined in this study as neural networks specifically engineered to operate within stringent hardware constraints.
-The evaluation encompasses three primary architectures including MNASNet~\cite{MNASNet}, MobileNet V2~\cite{MobileNetV2}, and MobileNet V3~\cite{MobileNetV3}.
+The evaluation encompasses three primary architectures: MNASNet~\cite{MNASNet}, MobileNet V2~\cite{MobileNetV2}, and MobileNet V3~\cite{MobileNetV3}.
 MobileNet V2 optimizes memory efficiency and predictive accuracy through the implementation of inverted residual blocks~\cite{MobileNetV2}.
 These blocks utilize thin bottleneck layers for skip connections while expanding the channel dimensions internally, which effectively reduces the total parameter count.
 
@@ -1204,7 +1204,7 @@ Finally, MobileNet V3 integrates these structural advancements and incorporates 
 We categorize as extreme nets the neural models that prioritize the maximization of specific design parameters including layer depth, model compression, or advanced residual connectivity.
 These architectures represent the frontiers of model scaling and efficiency by pushing the theoretical limits of network design to improve feature extraction capabilities.
 This category includes VGG~\cite{VGG}, DenseNet~\cite{DenseNet}, and SqueezeNet~\cite{SqueezeNet}. VGG utilizes $3 \times 3$ filters to facilitate deeper architectures by increasing the total number of layers~\cite{VGG}.
-DenseNet employs skip connections between all pairs of architectural blocks which positions each layer closer to both the input and the output to enhance performance~\cite{DenseNet}.
+DenseNet employs skip connections between all pairs of architectural blocks, which positions each layer closer to both the input and the output to enhance performance~\cite{DenseNet}.
 SqueezeNet minimizes memory usage through model compression and the introduction of a specialized architectural module that reduces channel density before applying large convolution filters~\cite{SqueezeNet}.
 This strategy significantly reduces the parameter count compared to convolutions applied to layers with a large number of channels~\cite{SqueezeNet}.
 
@@ -1224,15 +1224,15 @@ EfficientNet optimizes model performance through a compound scaling method that 
 This approach establishes a highly efficient baseline architecture that remains effective across various model scales while preserving structural integrity.
 
 EfficientNetV2 enhances EfficientNet by incorporating non-proportional scaling and leveraging neural architecture search to optimize training speed and parameter efficiency~\cite{EfficientNetV2}.
-Furthermore, EfficientNetV2 introduces a progressive learning to gradually increase both the input resolution and regularization during the training process~\cite{EfficientNetV2}.
+Furthermore, EfficientNetV2 introduces progressive learning, which gradually increases both the input resolution and regularization during the training process~\cite{EfficientNetV2}.
 This technique ensures higher accuracy while significantly reducing the computational overhead required for convergence.
 
 \subsubsection{Diverse}
 
-The remaining models not included in the previously mentioned were grouped in this category. It includes AlexNet, ConvNeXt, and RegNet. 
-Introduced in 2012, AlexNet was one of the earliest deep learning models designed to be trained across multiple GPUs, which accelerated the training process and utilized dropout to mitigate overfitting~\cite{AlexNet}.
+The remaining models, not included in the previous categories, were grouped in this category: AlexNet, ConvNeXt, and RegNet. 
+Introduced in 2012, AlexNet was one of the earliest deep learning models designed to be trained across multiple GPUs, which accelerated the training process, and it used dropout to mitigate overfitting~\cite{AlexNet}.
 In contrast, ConvNeXt, a modern model from 2022, integrates various convolutional techniques from recent years, such as patchified convolutions, inverted bottlenecks, and grouped convolutions, with the goal of advancing traditional convolutional networks~\cite{ConvNeXt}.
-Furthermore, RegNet shifts the focus from individual network design to the creation of network families defined by linear parameter spaces which facilitates efficient architectural search within these populations~\cite{RegNet}.
+Furthermore, RegNet shifts the focus from individual network design to the creation of network families defined by linear parameter spaces, which facilitates efficient architectural search within these populations~\cite{RegNet}.
 The inclusion of these diverse models ensures a comprehensive evaluation of the \gls{PMix} framework across both historical and state-of-the-art architectural paradigms.
 
 
@@ -1242,43 +1242,43 @@ The inclusion of these diverse models ensures a comprehensive evaluation of the 
 
 However, defining the models alone is insufficient, as the selection of their hyperparameters is also required. Hyperparameters are parameters related to the learning process, rather than to the model itself.
 \blue{The Aeon classifiers were run as \emph{default-library reference implementations}. The library defaults were calibrated by the toolkit's maintainers across the UCR/UEA benchmark archives~\cite{aeon2024}.}
-For the computer vision models, while most hyperparameters were set to their defaults, our experiments employed hyperparameter search for the learning rate, used by the optimization algorithm to search for better hyperparameters than the defaults provided by the PyTorch library. The Optuna library~\cite{optuna} conducted this search by heuristically exploring the parameter space dynamically defined in the user code. Optuna prunes the search-space tree using various methods, and in our experiments, the median pruning method was applied. In this case, the guiding metric for the heuristic search was the accuracy score, defined as the ratio of correct predictions to the total number of samples. It was chosen since maximizing that ratio is desired, as the more correct predictions, the better.
+For the computer vision models, while most hyperparameters were set to their defaults, our experiments searched for the learning rate of the optimization algorithm instead of using the default provided by the PyTorch library. The Optuna library~\cite{optuna} conducted this search by heuristically exploring the parameter space dynamically defined in the user code. Optuna prunes the search-space tree using various methods, and in our experiments, the median pruning method was applied. In this case, the guiding metric for the heuristic search was the accuracy score, defined as the ratio of correct predictions to the total number of samples. It was chosen because a higher proportion of correct predictions is directly desirable.
 
-\teal{The search is nested inside the outer \gls{LOSO} loop. For outer fold $k$ it uses only the 11 subjects of the outer-training pool, with the accuracy measured on a seeded random split of 2 validation subjects (9 subjects for training); the outer test subject is never seen. The learning rate is sampled log-uniformly from $[10^{-5},10^{-1}]$ by Optuna's default TPE sampler, with its default median pruner, over at most 50 trials (completed or pruned). The selected value is then frozen for the fit of fold $k$ and the model is evaluated on the outer test subject. The selected learning rates of the vision models of Table~\ref{tab:Averages_of_best models} are summarised in \ref{app:impl} (median and range over the folds), and the value for every architecture, projection and fold is in the released fold logs. This guarantees that no information from a test subject reaches the learning-rate choice, which was not the case in our previous design.}
+\teal{The search is nested inside the outer \gls{LOSO} loop. For outer fold $k$ it uses only the 11 subjects of the outer-training pool, with the accuracy measured on a seeded random split of 2 validation subjects (9 subjects for training); the outer test subject is never seen. The learning rate is sampled log-uniformly from $[10^{-5},10^{-1}]$ by Optuna's default TPE sampler, with its default median pruner, over at most 50 trials (completed or pruned). The selected value is then frozen for the fit of fold $k$ and the model is evaluated on the outer test subject. The selected learning rates of the vision models of Table~\ref{tab:Averages_of_best models} are summarized in \ref{app:impl} (median and range over the folds), and the value for every architecture, projection and fold is in the released fold logs. This guarantees that no information from a test subject reaches the learning-rate choice, which was not the case in our previous design.}
 
 \subsection{Training strategy}
 \label{sec:training}
 
-Given the aforementioned models, dataset, and its divisions, it was necessary to establish the training method for adjusting the models' parameters straightforwardly.
+Given the aforementioned models, dataset, and its divisions, the next step was to establish the training procedure that adjusts the models' parameters.
 %Experiment involved feeding the models by loading the signals data, applying random oversampling before transforming them, as the dataset was unbalanced.
-Experiment involved feeding the models by loading the signals data, applying random oversampling exclusively to each fold's training partition before transforming them, as the dataset was unbalanced.
+Because the dataset is imbalanced, random oversampling was applied only to the training partition of each fold, before the signals were transformed into projections.
  After performing the projection transform, our experiment loaded pre-trained model weights provided by PyTorch, which were originally trained on the ImageNet~\cite{ImageNet} dataset.
 Transfer learning was employed by utilizing pre-trained ImageNet weights; this leverages the model's existing capacity for low-level feature extraction (e.g., edges and textures) relevant to 2D signal projections.
-Following that, we fitted the PyTorch models using the Adam optimization algorithm~\cite{Adam} to minimize the cross-entropy loss function. A reason to use that algorithm is that it surpassed some of the other options present in the PyTorch library when tested in several datasets \cite{Adam}. The implementation of the training strategy performed this optimization cycle with a number of epochs determined by a median-deviation-based early stopping technique, through the assumption that a low dispersion on the last epochs indicates a convergence to a local-optimal in the search space. The formula below gives the score of the $n$-th epoch:
+Following that, we fitted the PyTorch models using the Adam optimization algorithm~\cite{Adam} to minimize the cross-entropy loss function. A reason to use that algorithm is that it surpassed some of the other options present in the PyTorch library when tested on several datasets \cite{Adam}. The implementation of the training strategy performed this optimization cycle with a number of epochs determined by a median-deviation-based early stopping technique, under the assumption that a low dispersion over the last epochs indicates convergence to a local optimum in the search space. The formula below gives the score of the $n$-th epoch:
 \begin{equation} \label{eq_median}
     S_{ES}(n) = \operatorname*{med}_{i \in \{0, \dots, 9\}} \left( \left| l_{n-i} - \operatorname*{med}_{j \in \{0, \dots, 9\}} (l_{n-j}) \right| \right)
     %S_{ES}(n) = \text{median} \left( \left| l_{n-i} - \text{median}_{j \in \{0, \dots, 9\}} (l_{n-j}) \right| \right)_{i=0}^{9}
     %S_{ES}(n) = med([|l_{n-i} - med([l_{n-i}]_{i=0}^9)|]_{i=0}^{9}),
 \end{equation}
-\noindent where $l_k$ is the loss value (i.e., cross-entropy loss \blue{on the early-stopping validation set}) of the $k$-th epoch. In other words, the formula calculates the median of the absolute deviations of the medians of the last 10 loss values using the central value. If $S_{ES}(n) \leq 0.1$, the training stops in the $n$-th epoch. \teal{As implemented, the loss $l_k$ that enters Equation~\ref{eq_median} is twice the batch-mean cross-entropy on the validation recordings divided by their number $N_v$ (all of them fit in one batch of 32), a scaling inherited from the original code that we kept so that every result in this paper uses the same stopping rule. The threshold of 0.1 therefore corresponds to a median absolute deviation of $0.05\,N_v$ in mean cross-entropy, i.e.\ 0.6 for the 12 recordings of the three early-stopping subjects and 0.4 for the 8 recordings used in the learning-rate search.} 
+\noindent where $l_k$ is the loss value (i.e., cross-entropy loss \blue{on the early-stopping validation set}) of the $k$-th epoch. In other words, the formula computes the median absolute deviation of the last 10 loss values from their median. If $S_{ES}(n) \leq 0.1$, the training stops at the $n$-th epoch. \teal{As implemented, the loss $l_k$ that enters Equation~\ref{eq_median} is twice the batch-mean cross-entropy on the validation recordings divided by their number $N_v$ (all of them fit in one batch of 32), a scaling inherited from the original code that we kept so that every result in this paper uses the same stopping rule. The threshold of 0.1 therefore corresponds to a median absolute deviation of $0.05\,N_v$ in mean cross-entropy, i.e., 0.6 for the 12 recordings of the three early-stopping subjects and 0.4 for the 8 recordings used in the learning-rate search.} 
 This criterion was preferred over a standard patience-based rule, which stops training after $p$ consecutive epochs without improvement in validation loss, for two reasons. First, patience-based stopping compares each epoch's loss against a single running best value, so a criterion that is not robust to a single anomalously low or high value can trigger premature stopping or, conversely, delay stopping past the point of convergence.
 This risk is amplified here because the validation set used for early stopping comprises only three subjects, which produces higher epoch-to-epoch loss variance than would be expected from a larger validation set.
 The median in Equation~\ref{eq_median} has a breakdown point of 50\%, meaning it remains stable even if roughly half of the last epochs are affected by transient loss spikes, whereas a single-value comparison has no such robustness. Second, patience-based stopping requires selecting the patience window $p$ as an additional hyperparameter, which would need to be tuned separately for each of the \gls{CV} architectures evaluated in this study. 
 The median-deviation criterion instead directly measures the dispersion of the loss trajectory around its own central tendency over a fixed window, providing a self-normalizing convergence signal without introducing a further architecture-specific hyperparameter.
 
 \blue{
-  \subsubsection{Fine-tuning details} All parameters of the ImageNet-pretrained backbone were fine-tuned (no layer was frozen); the original 1000-way classification head was replaced by a new linear layer with two outputs (Xavier-uniform weights); for the PMix variants the $1\times1$ layer precedes the backbone and is trained jointly with it. Apart from the learning rate, Adam used the PyTorch defaults ($\beta_1=0.9$, $\beta_2=0.999$, $\epsilon=10^{-8}$, no weight decay), with no learning-rate scheduler, an unweighted cross-entropy loss, a batch size of 32 and at most 5000 epochs. The model that is evaluated is the epoch with the highest validation accuracy among those visited before the early-stopping criterion fired. The oversampled training index list is drawn once per fit. The seeds in Python, NumPy, PyTorch, Optuna, data splits are fixed and reported (master seed 2025; every fold, trial, data-split and bootstrap seed is derived from it with NumPy's \texttt{SeedSequence} and stored with the out-of-fold predictions). The number of trainable parameters of each architecture and the remaining settings are given in \ref{app:impl}.} \teal{Two exceptions follow the original implementation: for RegNet and MaxViT the pretrained stem is replaced by a randomly initialised stem with as many input channels as the projection stack, so for these two families every projection uses an untrained stem and ``PMix'' denotes a four-channel stem rather than the $1\times1$ layer; and the configuration labelled ``ViT: L 16'' in Table~\ref{tab:Averages_of_VisionTransformer} is the ViT-L/16 architecture with SWAG-pretrained weights.}
+  \subsubsection{Fine-tuning details} All parameters of the ImageNet-pretrained backbone were fine-tuned (no layer was frozen); the original 1000-way classification head was replaced by a new linear layer with two outputs (Xavier-uniform weights); for the PMix variants the $1\times1$ layer precedes the backbone and is trained jointly with it. Apart from the learning rate, Adam used the PyTorch defaults ($\beta_1=0.9$, $\beta_2=0.999$, $\epsilon=10^{-8}$, no weight decay), with no learning-rate scheduler, an unweighted cross-entropy loss, a batch size of 32 and at most 5000 epochs. The model that is evaluated is the epoch with the highest validation accuracy among those visited before the early-stopping criterion fired. The oversampled training index list is drawn once per fit. The seeds of Python, NumPy, PyTorch, Optuna and the data splits are fixed and reported (master seed 2025; every fold, trial, data-split and bootstrap seed is derived from it with NumPy's \texttt{SeedSequence} and stored with the out-of-fold predictions). The number of trainable parameters of each architecture and the remaining settings are given in \ref{app:impl}.} \teal{Two exceptions follow the original implementation: for RegNet and MaxViT the pretrained stem is replaced by a randomly initialized stem with as many input channels as the projection stack, so for these two families every projection uses an untrained stem and ``PMix'' denotes a four-channel stem rather than the $1\times1$ layer; and the configuration labeled ``ViT: L 16'' in Table~\ref{tab:Averages_of_VisionTransformer} is the ViT-L/16 architecture with SWAG-pretrained weights.}
 
 
 \subsection{Performance measurements}
 \label{sec:metrics}
 
-Being established the training procedure, it is needed to choose metrics to evaluate the efficacy of the solution after the training of the model. For these experiments, we can categorize the metrics into two groups: prediction metrics, which measure the quality of the model's signal quality assessments, and benchmarking metrics, which measure resource usage and the model speed.
+With the training procedure established, metrics are needed to evaluate the efficacy of the trained models. For these experiments, we can categorize the metrics into two groups: prediction metrics, which measure the quality of the model's signal quality assessments, and benchmarking metrics, which measure resource usage and the model speed.
 
 \blue{
-  \subsubsection{Positive class and confusion matrix.} In every metric reported in this paper the positive class is \emph{high-quality} (``good'') signals and the negative class is low-quality (``bad'') signals. Table~\ref{tab:experimentos:confusion_matrix} uses the usual orientation: rows are true labels and columns are predicted labels. A false positive (FP) is therefore a low-quality recording accepted as good (a false acceptance), and a false negative (FN) is a high-quality recording rejected (a false rejection).}
+  \subsubsection{Positive class and confusion matrix} In every metric reported in this paper the positive class is \emph{high-quality} (``good'') signals and the negative class is low-quality (``bad'') signals. Table~\ref{tab:experimentos:confusion_matrix} uses the usual orientation: rows are true labels and columns are predicted labels. A false positive (FP) is therefore a low-quality recording accepted as good (a false acceptance), and a false negative (FN) is a high-quality recording rejected (a false rejection).}
 
-\subsubsection{Prediction metrics.} As the prediction metrics, our experiments used the Cohen kappa score, the F1-score, and the precision, considering that they are capable of estimating the quality of binary classification through different perspectives\blue{; the pooled analysis additionally reports sensitivity, specificity, balanced accuracy and the false-acceptance and false-rejection rates}. All of them can be evaluated using confusion matrix values, presented in Table~\ref{tab:experimentos:confusion_matrix}. The Cohen kappa score~\cite{CohenKappa}, in binary classification tasks, measures the agreement between the obtained accuracy $acc_o$ and the expected accuracy $acc_e$. The following equations define those accuracies and the Cohen kappa score:
+\subsubsection{Prediction metrics} As the prediction metrics, our experiments used the Cohen kappa score, the F1-score, and the precision, considering that they are capable of estimating the quality of binary classification through different perspectives\blue{; the pooled analysis additionally reports sensitivity, specificity, balanced accuracy and the false-acceptance and false-rejection rates}. All of them can be evaluated using confusion matrix values, presented in Table~\ref{tab:experimentos:confusion_matrix}. The Cohen kappa score~\cite{CohenKappa}, in binary classification tasks, measures the agreement between the obtained accuracy $acc_o$ and the expected accuracy $acc_e$. The following equations define those accuracies and the Cohen kappa score:
 \begin{equation}
 acc_o = \frac{TP+TN}{N},
 \end{equation}
@@ -1291,7 +1291,7 @@ and
 \kappa  = \frac{acc_o - acc_e}{1 - acc_e}, 
 \end{equation}  
 where $N=TP+TN+FP+FN$ is the total number of samples. \blue{Cohen's $\kappa$ is reported as the conventional statistic in $[-1,1]$, where $0$ indicates chance-level agreement; no rescaling is applied anywhere in this paper.}
-The precision is the fraction of the signals accepted as good that really are good. In our context, a higher precision implies that the predictor avoided mistakenly labeling ``bad'' signals as ``good'', which is desirable in applications where we do not want to show to the user measurements based on unreliable signals. The recall (sensitivity) is the fraction of all good signals that are accepted, and the F1-Score is the harmonic mean between precision and recall; a high F1-Score indicates a good balance between the two. The following equations define those metrics:
+The precision is the fraction of the signals accepted as good that really are good. In our context, a higher precision implies that the predictor avoided mistakenly labeling ``bad'' signals as ``good'', which is desirable in applications where measurements based on unreliable signals should not be shown to the user. The recall (sensitivity) is the fraction of all good signals that are accepted, and the F1-Score is the harmonic mean of precision and recall; a high F1-Score indicates a good balance between the two. The following equations define those metrics:
 \begin{equation} \label{eq:Precision}
 Precision = \frac{TP}{TP+FP},
 \end{equation}
@@ -1310,7 +1310,7 @@ Specificity = \frac{TN}{TN+FP},
 BAcc = \frac{Sensitivity + Specificity}{2}.
 \end{equation}
 The false-acceptance rate, $FAR = FP/(FP+TN) = 1-Specificity$, is the share of low-quality signals that reach the downstream application, and the false-rejection rate, $FRR = FN/(TP+FN) = 1-Sensitivity$, is the share of usable signals that are discarded.}
-Therefore, \blue{Cohen's $\kappa$ summarises chance-corrected agreement, precision indicates the reliability of the signals that are accepted, sensitivity the share of usable signals that are kept, and specificity how well poor signals are filtered out.}
+Therefore, \blue{Cohen's $\kappa$ summarizes chance-corrected agreement, precision indicates the reliability of the signals that are accepted, sensitivity the share of usable signals that are kept, and specificity how well poor signals are filtered out.}
 
 \blue{
   \subsubsection{Fold-wise and pooled estimates.} With four recordings per outer test fold, a single misclassification can change a fold's $\kappa$ by $0.5$ or more (for a fold with three high-quality and one low-quality recording, $\kappa$ drops from $1$ to $0.5$ or $0$ after one error), and a metric can be undefined when a fold lacks a class (F1, precision and recall are computed with \texttt{zero\_division=NaN}, and $\kappa$ with scikit-learn's \texttt{cohen\_kappa\_score}; folds in which a metric is undefined are excluded from $\mu$ and $\sigma$ (pandas \texttt{skipna}); across all 189 model runs of the nested re-evaluation (including the ablation and oversampling variants) this concerned at most 1 of the 12 folds for $\kappa$, 3 for precision and 0 for F1 (1 for $\kappa$ and 0 for precision in the case of Wide ResNet 101-2 with PMix), and the number of folds behind every mean is given in the released summary file). Averaging 12 such non-linear statistics is hard to interpret, so fold-wise $\mu\pm\sigma$ are used as descriptive summaries only and are not uncertainty estimates. The inferential analysis pools the 48 out-of-fold (OOF) predictions of each model, computes every metric once on the pooled set, and quantifies uncertainty with a subject-cluster bootstrap: the 12 subjects are resampled with replacement ($10{,}000$ resamples), the four recordings of a drawn subject stay together, and 95\% percentile intervals are reported. Paired differences between two models use the same resamples. With only 12 clusters these intervals are approximate and probably somewhat too narrow.}
@@ -1333,7 +1333,7 @@ Therefore, \blue{Cohen's $\kappa$ summarises chance-corrected agreement, precisi
 \end{table}
 
 \blue{
-  \subsubsection{Benchmarking metrics.} Resource usage and speed are reported with a common methodology for all model families. \emph{Latency} is the end-to-end wall-clock time from a raw one-dimensional recording held in host memory to the final class prediction (batch size 1), measured with \texttt{time.perf\_counter} after 500 warm-up iterations and over 500 timed repetitions, and summarised by the median and inter-quartile range. For GPU pipelines the device is explicitly synchronised (\texttt{torch.cuda.synchronize}) before the timer starts and before it stops, so that asynchronous kernels and host-to-device transfers are included. For vision pipelines the total is decomposed into (i) projection generation on the CPU (PyTS, including resizing), (ii) host-to-device transfer and (iii) the GPU forward pass; the one-dimensional classifiers are timed in the same way, from raw array to prediction, on the CPU. \emph{Memory} is reported as four separate quantities rather than as one number: the serialised model storage footprint (MB), the peak host \gls{RAM} during inference, the peak GPU memory (vision models only), and the size of the input and projection tensors, $4\times4\times H\times W$ bytes per sample in single precision for the four stacked projections before PMix. Hardware and software versions are given in \ref{app:impl}.}
+  \subsubsection{Benchmarking metrics} Resource usage and speed are reported with a common methodology for all model families. \emph{Latency} is the end-to-end wall-clock time from a raw one-dimensional recording held in host memory to the final class prediction (batch size 1), measured with \texttt{time.perf\_counter} after 500 warm-up iterations and over 500 timed repetitions, and summarized by the median and inter-quartile range. For GPU pipelines the device is explicitly synchronized (\texttt{torch.cuda.synchronize}) before the timer starts and before it stops, so that asynchronous kernels and host-to-device transfers are included. For vision pipelines the total is decomposed into (i) projection generation on the CPU (PyTS, including resizing), (ii) host-to-device transfer and (iii) the GPU forward pass; the one-dimensional classifiers are timed in the same way, from raw array to prediction, on the CPU. \emph{Memory} is reported as four separate quantities rather than as one number: the serialized model storage footprint (MB), the peak host \gls{RAM} during inference, the peak GPU memory (vision models only), and the size of the input and projection tensors, $4\times4\times H\times W$ bytes per sample in single precision for the four stacked projections before PMix. Hardware and software versions are given in \ref{app:impl}.}
 
 \subsection{Overall schema}
 \label{sec:schema}
@@ -1347,7 +1347,7 @@ Therefore, \blue{Cohen's $\kappa$ summarises chance-corrected agreement, precisi
 \end{figure*}
 
 
-Figure~\ref{fig:framework} illustrates the experiment framework applied to each combination of \acrlong{CV} model and projection algorithm. One notable difference from the framework used for non-\gls{CV} models is that the 1D-to-2D conversion acts as a boundary between the dataset and the other components. So the experiment for non-\gls{CV} models is represented using a similar schema by omitting the conversion block. \teal{The experiment is a nested \gls{LOSO}. For each of the 12 outer folds the outer test subject is set aside; the learning rate is selected by an Optuna search on the 11 remaining subjects (9 training, 2 validation); the selected learning rate is frozen; the model is fitted on 8 training subjects with early stopping on 3 validation subjects, iterating through epochs of training and validation until early stopping is triggered; and the fitted model is evaluated once on the outer test subject, producing that fold's predictions. The one-dimensional classifiers skip the learning-rate search and the projection step. The 48 out-of-fold predictions of every model are stored and used for the pooled analysis of Section~\ref{sec:pooled}.}
+Figure~\ref{fig:framework} illustrates the experiment framework applied to each combination of \acrlong{CV} model and projection algorithm. One notable difference from the framework used for non-\gls{CV} models is that the 1D-to-2D conversion acts as a boundary between the dataset and the other components. The experiment for non-\gls{CV} models is therefore represented by the same schema without the conversion block. \teal{The experiment is a nested \gls{LOSO}. For each of the 12 outer folds the outer test subject is set aside; the learning rate is selected by an Optuna search on the 11 remaining subjects (9 training, 2 validation); the selected learning rate is frozen; the model is fitted on 8 training subjects with early stopping on 3 validation subjects, iterating through epochs of training and validation until early stopping is triggered; and the fitted model is evaluated once on the outer test subject, producing that fold's predictions. The one-dimensional classifiers skip the learning-rate search and the projection step. The 48 out-of-fold predictions of every model are stored and used for the pooled analysis of Section~\ref{sec:pooled}.}
 
 
 
@@ -1355,11 +1355,11 @@ Figure~\ref{fig:framework} illustrates the experiment framework applied to each 
 \subsection{Implementation details}
 \label{sec:impl}
 
-The dataset sourcing procedure was carried out using the PyTorch multithreading data feeding solution, dataloader. This was configured to load batches of size 32 for all \gls{CV} models to make the comparison more uniform, since that variable can change their performance. 
+The data were loaded with the multithreaded PyTorch \texttt{DataLoader}. This was configured to load batches of size 32 for all \gls{CV} models to make the comparison more uniform, since that variable can change their performance. 
 %Prior to loading the batches, the training dataset was balanced using the Imbalanced Learn library~\cite{ImbalancedLearn2017} and its random oversampling method, since it is an open source implementation of an algorithm that equalizes the proportion of labels in the learning process, avoiding a label imbalance that our experiment design hypothesizes that it could overfit the model to a specific label, which is undesirable.
-Prior to loading the batches, the training dataset was balanced using the Imbalanced Learn library~\cite{ImbalancedLearn2017} and its random oversampling method, since it is an open source implementation of an algorithm that equalizes the proportion of labels in the learning process, avoiding a label imbalance that our experiment design hypothesizes that it could overfit the model to a specific label, which is undesirable.
-Oversampling was applied only to the training partition of each fold, while the early-stopping validation and held-out test subjects were always evaluated on their original, non-oversampled distribution. Thus, the precision and F1-Score reported in Section~\ref{sec:results} reflect performance on \gls{BUTPPG}'s natural imbalance, not an artifact of duplicated test samples. \blue{Random oversampling duplicates minority-class (`unreliable') training examples, which may shift the decision threshold towards that class; this effect is quantified by the sensitivity analysis of Section~\ref{sec:oversampling}.}
-The batches were then transformed from 1D signals into 2D images using the projection algorithms of the PyTS library~\cite{PyTS}, which allows the reproducibility of such transformations for being open source.
+Prior to loading the batches, the training dataset was balanced using the Imbalanced Learn library~\cite{ImbalancedLearn2017} and its random oversampling method, since it is an open-source implementation of an algorithm that equalizes the proportion of labels in the learning process, avoiding a label imbalance that, we hypothesized, could bias the model toward one label.
+Oversampling was applied only to the training partition of each fold, while the early-stopping validation and held-out test subjects were always evaluated on their original, non-oversampled distribution. Thus, the precision and F1-Score reported in Section~\ref{sec:results} reflect performance on \gls{BUTPPG}'s natural imbalance, not an artifact of duplicated test samples. \blue{Random oversampling duplicates minority-class (``unreliable'') training examples, which may shift the decision threshold toward that class; this effect is quantified by the sensitivity analysis of Section~\ref{sec:oversampling}.}
+The batches were then transformed from 1D signals into 2D images using the projection algorithms of the PyTS library~\cite{PyTS}, which, being open source, makes these transformations reproducible.
 Although the signals are now 2D, their width and height might not be compatible with the original network's input layer dimensions, especially considering pre-trained weights. 
 %To address this issue, the PyTorch resize transform was applied to adjust the width and height.
 To address this issue, the PyTorch resize transform was applied to adjust the width and height, using bilinear interpolation. 
@@ -1367,7 +1367,7 @@ This method was chosen because the projections encode signal information as cont
 Additionally, a new convolutional layer corresponding to the \gls{PMix} method was incorporated.
 %\blue{The projection parameters passed to PyTS (embedding dimension, time delay and threshold of the RP; sample range and method of the GASF/GADF; number of quantile bins and strategy of the MTF), the signal length, the native and resized image sizes, and the normalisation applied before and after PMix are listed in Table~\ref{tab:app_projection} (\ref{app:impl}).}
 
-The \gls{CV} models were trained using a single NVIDIA\texttrademark~ RTX 3090 TI. For training, our implementation used the Pytorch implementation of the Adam optimization algorithm~\cite{Adam}, which uses the gradients evaluated by the Pytorch autograd engine~\cite{pytorch}. The loss class (which, in our case, is the torch.nn.CrossEntropyLoss, used for being an open source implementation of the cross entropy loss function) backpropagates the gradients based on the model forward pass errors. For the models testing, our implementation used the Sklearn's metrics~\cite{Sklearn}, since they are open source. \teal{The storage, memory and latency values of Section~\ref{sec:resources} were measured with the common methodology of Section~\ref{sec:metrics}; the measurements of the previous version of this paper, which were not like-for-like across the two model families, are no longer reported.}
+The \gls{CV} models were trained using a single NVIDIA\texttrademark~RTX 3090 Ti. For training, our implementation used the PyTorch implementation of the Adam optimization algorithm~\cite{Adam}, which uses the gradients evaluated by the PyTorch autograd engine~\cite{pytorch}. The loss class (\texttt{torch.nn.CrossEntropyLoss}, an open-source implementation of the cross-entropy loss) backpropagates the gradients of the errors of the forward pass. For testing, our implementation used the scikit-learn metrics~\cite{Sklearn}, which are open source. \teal{The storage, memory and latency values of Section~\ref{sec:resources} were measured with the common methodology of Section~\ref{sec:metrics}; the measurements of the previous version of this paper, which were not like-for-like across the two model families, are no longer reported.}
 
 
 
@@ -1643,7 +1643,7 @@ SwinTV2: T & GAF & 0.348 $\pm$ $\triangledown$\,0.514 & 0.868 $\pm$ $\triangledo
 
 The experiments produced three score tables.
 % ResNet
-Table~\ref{tab:Averages_of_ResNet} presents the ResNet scores for variants with 18, 34, 50, 101, and 152 layers. Among these, the \gls{PMix} and \gls{RP} methods obtained higher \blue{fold-wise} scores than the other projection methods. Specifically, the \gls{PMix} method achieved the best scores when combined with the 50 and 101-layer variants.
+Table~\ref{tab:Averages_of_ResNet} presents the ResNet scores for variants with 18, 34, 50, 101, and 152 layers. Among these, the \gls{PMix} and \gls{RP} methods obtained higher \blue{fold-wise} scores than the other projection methods. Specifically, the \gls{PMix} method achieved the best scores when combined with the 50- and 101-layer variants.
 % ResNeXt
 Table~\ref{tab:Averages_of_ResNeXt} displays the ResNeXt scores for variants with 50 or 101 layers, cardinality of 32 or 64, and bottleneck width of 4 or 8. Among these, the \gls{PMix} and \gls{RP} methods achieved the best scores. Notably, the \gls{RP} method with the \mbox{ResNeXt 101 $32\times 8d$} variant achieved the highest scores.
 % Wide ResNet
@@ -1841,7 +1841,7 @@ WiResNet: 50-2 & GAF & $\triangledown$\,$-$0.028 $\pm$ 0.234 & $\triangledown$\,
 
 \subsubsection{Mobile Nets}
 
-Three metric tables were generated for mobile-oriented family of \gls{CV} models.
+Three metric tables were generated for the mobile-oriented family of \gls{CV} models.
 %MNASNet
 Table~\ref{tab:Averages_of_MNASNet} records the scores obtained by the MNASNet variants, which can have depth multipliers of 0.5, 0.75, 1.0, or 1.3, affecting the number of channels. Notably, the combination of \mbox{MNASNet 1.0} with \gls{PMix} achieved the best scores across all metrics.
 %MobileNet V2
@@ -2016,7 +2016,7 @@ MobileNet V3: Small & GAF & $\triangledown$\,$-$0.054 $\pm$ \textbf{$\triangle$\
 
 Three metric tables were constructed, each corresponding to a model within the \gls{CV} family.
 % Dense Net
-Table \ref{tab:Averages_of_DenseNet} presents the DenseNet results, where the variants include depths of 121, 161, 169, or 201 layers. For the 169 and 201 layer variants, the \gls{PMix} method achieved superior performance, whereas the \gls{RP} method was the best for the 161 layer variant. For the 121 layer variant, the \gls{PMix} method obtained the highest Cohen kappa score, while the \gls{RP} method excelled in the F1-Score and achieved perfect precision. Overall, the DenseNet 161 with \gls{RP}, DenseNet 201 with \gls{PMix}, and DenseNet 121 with \gls{RP} achieved the best scores in terms of Cohen kappa, F1-Score, and precision metrics, respectively. Notably, the DenseNet 161 with \gls{RP} demonstrated a good balance across metrics, attaining the best Cohen kappa score and the second-best F1 and precision scores.
+Table \ref{tab:Averages_of_DenseNet} presents the DenseNet results, where the variants include depths of 121, 161, 169, or 201 layers. For the 169- and 201-layer variants, the \gls{PMix} method achieved superior performance, whereas the \gls{RP} method was the best for the 161-layer variant. For the 121-layer variant, the \gls{PMix} method obtained the highest Cohen kappa score, while the \gls{RP} method excelled in the F1-Score and achieved perfect precision. Overall, the DenseNet 161 with \gls{RP}, DenseNet 201 with \gls{PMix}, and DenseNet 121 with \gls{RP} achieved the best scores in terms of Cohen kappa, F1-Score, and precision metrics, respectively. Notably, the DenseNet 161 with \gls{RP} demonstrated a good balance across metrics, attaining the best Cohen kappa score and the second-best F1 and precision scores.
 % SqueezeNet
 Table~\ref{tab:Averages_of_SqueezeNet} exhibits the SqueezeNet results for versions 1.0 and 1.1. The optimized version 1.1 achieved the highest scores when paired with the \gls{PMix} method, attaining the best Cohen kappa and F1 scores. When combined with the \gls{RP} method, the optimized version 1.1 achieved the best precision score. Both combinations demonstrated generally strong performance across all metrics.
 % VGG
@@ -2430,11 +2430,11 @@ ShuffleNet V2: x2.0 & GAF & 0.250 $\pm$ 0.452 & 0.861 $\pm$ 0.110 & 0.792 $\pm$ 
 
 Three score tables were generated for the remaining computer vision models.
 % AlexNet
-The Table \ref{tab:Averages_of_AlexNet} contains the scores of AlexNet. Notably, the \gls{PMix} projection earned the best scores for all metrics in that table.
+Table~\ref{tab:Averages_of_AlexNet} contains the scores of AlexNet. Notably, the \gls{PMix} projection earned the best scores for all metrics in that table.
 % ConvNeXt
-Table~\ref{tab:Averages_of_ConvNeXt} presents the results for the ConvNeXt model, with variants including Tiny, Small, Base, and Large in terms of parameter size. Among these variants, the \gls{RP} and \gls{PMix} methods achieved the best scores overall, though some instances, such as \gls{RP} with the Tiny variant, exhibited higher dispersion, particularly for the Cohen kappa score. Specifically, the \gls{PMix} method with the \mbox{ConvNeXt Tiny} variant achieved the highest F1-score, while the \gls{PMix} method with the \mbox{ConvNeXt Small} variant obtained the best Cohen kappa and precision scores, and also secured the second best F1-score.
+Table~\ref{tab:Averages_of_ConvNeXt} presents the results for the ConvNeXt model, with variants including Tiny, Small, Base, and Large in terms of parameter size. Among these variants, the \gls{RP} and \gls{PMix} methods achieved the best scores overall, though some instances, such as \gls{RP} with the Tiny variant, exhibited higher dispersion, particularly for the Cohen kappa score. Specifically, the \gls{PMix} method with the \mbox{ConvNeXt Tiny} variant achieved the highest F1-score, while the \gls{PMix} method with the \mbox{ConvNeXt Small} variant obtained the best Cohen kappa and precision scores, and also secured the second-best F1-score.
 % RegNet 
-Table~\ref{tab:Averages_of_RegNet} exhibits the results for RegNet variants, categorized into RegNetX and RegNetY design spaces~\cite{RegNet}, with different computational budgets, expressed in floating-point operations per forward pass, such as 400 MFLOPs (MF) or 16 GFLOPs (GF). Among these variants, several achieved scores above the third quartile across all metrics. For the X space, notable cases include \gls{RP} with the 400 MF and 800 MF variants, and \gls{PMix} with the 800 MF, 3.2 GF, 8 GF, and 16 GF variants. For the Y space, noteworthy cases are \gls{RP} with the 400 MF, 1.6 GF, 16 GF, and 32 GF variants, and \gls{PMix} with the 800 MF, 3.2 GF, and 16 GF variants. Among these high-scoring variants, the \gls{PMix} method with the \mbox{RegNet X 3.2 GF}, \mbox{RegNet X 800 MF}, \mbox{RegNet Y 400 MF}, and \mbox{RegNet Y 800 MF} variants achieved the best Cohen kappa and F1 scores, and the third best precision score. 
+Table~\ref{tab:Averages_of_RegNet} exhibits the results for RegNet variants, categorized into RegNetX and RegNetY design spaces~\cite{RegNet}, with different computational budgets, expressed in floating-point operations per forward pass, such as 400 MFLOPs (MF) or 16 GFLOPs (GF). Among these variants, several achieved scores above the third quartile across all metrics. For the X space, notable cases include \gls{RP} with the 400 MF and 800 MF variants, and \gls{PMix} with the 800 MF, 3.2 GF, 8 GF, and 16 GF variants. For the Y space, noteworthy cases are \gls{RP} with the 400 MF, 1.6 GF, 16 GF, and 32 GF variants, and \gls{PMix} with the 800 MF, 3.2 GF, and 16 GF variants. Among these high-scoring variants, the \gls{PMix} method with the \mbox{RegNet X 3.2 GF}, \mbox{RegNet X 800 MF}, \mbox{RegNet Y 400 MF}, and \mbox{RegNet Y 800 MF} variants achieved the best Cohen kappa and F1 scores, and the third-best precision score. 
 %Of these top-performing combinations, the \mbox{RegNet Y 400 MF} with \gls{PMix} had the lowest memory usage, as shown in Table~\ref{tab:Memory_of_Diverse}, while the \mbox{RegNet X 800 MF} with \gls{PMix} had the fastest inferences of the model variants, as seen in Figure \ref{fig:Time_of_Diverse}.
 % Inter-Family Comparison
 When evaluating the top-performing models from each type within the Diverse \gls{CV} family, the \mbox{RegNet Y 400 MF} with \gls{RP}, and the \mbox{RegNet X 800 MF} and AlexNet with \gls{PMix} achieved the highest scores.
@@ -2713,7 +2713,7 @@ RegNet: Y; 8 GF & GAF & $\triangledown$\,0.016 $\pm$ $\triangle$\,0.058 & $\tria
 \label{sec:noncv}
 
 
-Table~\ref{tab:Averages_of_Non-CV} presents the scores for temporal series models that are not based on \gls{CV} techniques. These models include Individual \mbox{Ordinal TDE}, Random Interval Classifier, \gls{RISEC}, \mbox{TS Fresh} Classifier, \gls{TDE}, and \mbox{WEASEL V2} achieved high scores across all metrics. Among these, \gls{RISEC} and \gls{TDE} surpassed the other models in every score metric. 
+Table~\ref{tab:Averages_of_Non-CV} presents the scores for time-series models that are not based on \gls{CV} techniques. Among these models, Individual \mbox{Ordinal TDE}, Random Interval Classifier, \gls{RISEC}, \mbox{TS Fresh} Classifier, \gls{TDE}, and \mbox{WEASEL V2} achieved high scores across all metrics. Among these, \gls{RISEC} and \gls{TDE} surpassed the other models in every score metric. 
 \teal{We therefore take these two methods as the reference 1D classifiers; their runtime and memory under the common protocol are compared in Section~\ref{sec:resources}.} \blue{All of them are library-default reference implementations (Section~\ref{sec:hparams}).}
 
 %Specifically, \gls{RISEC} demonstrated faster inference, as shown in Figure \ref{fig:Time_of_Non CV},while \gls{TDE} had lower memory consumption, according to Table~\ref{tab:Memory_of_Non-CV}. So, we elect the two methods below as the best models of this section:
@@ -2851,9 +2851,9 @@ Wide ResNet 101-2 and ViT-B/32 with PMix share the highest fold-averaged Cohen's
 
 Among further configurations that we also evaluated with the nested protocol, ConvNeXt Tiny with \gls{RP} reached a higher fold-averaged $\kappa$ ($0.909$), so the ranking at the top of a grid of this size on 12 subjects is not stable.
 The last row of Table~\ref{tab:Averages_of_best models} is a reference that uses no signal at all, discussed below.
-\teal{Under the common benchmark (Table~\ref{tab:resources}), Wide ResNet 101-2 with \gls{PMix} has the largest serialised model of the principal comparators (500.12~MB, against 12.00 and 0.22~MB for TDE and RISEC) and an end-to-end latency of 19.66~ms with its forward pass on the GPU, against 15.30~ms for TDE and 157.50~ms for RISEC on the CPU.}
+\teal{Under the common benchmark (Table~\ref{tab:resources}), Wide ResNet 101-2 with \gls{PMix} has the largest serialized model of the principal comparators (500.12~MB, against 12.00 and 0.22~MB for TDE and RISEC) and an end-to-end latency of 19.66~ms with its forward pass on the GPU, against 15.30~ms for TDE and 157.50~ms for RISEC on the CPU.}
 
-By examining the viability of WideResNet 101-2, its \teal{serialised model} (500.12~MB, Table~\ref{tab:resources}) is about $5\times$ that of ResNet 50 with \gls{PMix} (94.37~MB) and roughly $40\times$ that of MNASNet 1.0 with \gls{PMix} (12.68~MB). \teal{The two lighter models reach fold-wise Cohen's $\kappa$ of $0.708\pm0.396$ and $0.583\pm0.515$, respectively (Table~\ref{tab:Averages_of_best models}). For ResNet 50 the pooled difference from Wide ResNet 101-2 is not supported ($\Delta\kappa=+0.108$ [$-0.09$, $0.33$], Table~\ref{tab:paired}), whereas MNASNet 1.0 with \gls{PMix} is clearly worse ($\Delta\kappa=+0.258$ [$0.01$, $0.53$]), with six false acceptances against two.}
+Regarding the viability of Wide ResNet 101-2, its \teal{serialized model} (500.12~MB, Table~\ref{tab:resources}) is about $5\times$ that of ResNet 50 with \gls{PMix} (94.37~MB) and roughly $40\times$ that of MNASNet 1.0 with \gls{PMix} (12.68~MB). \teal{The two lighter models reach fold-wise Cohen's $\kappa$ of $0.708\pm0.396$ and $0.583\pm0.515$, respectively (Table~\ref{tab:Averages_of_best models}). For ResNet 50 the pooled difference from Wide ResNet 101-2 is not supported ($\Delta\kappa=+0.108$ [$-0.09$, $0.33$], Table~\ref{tab:paired}), whereas MNASNet 1.0 with \gls{PMix} is clearly worse ($\Delta\kappa=+0.258$ [$0.01$, $0.53$]), with six false acceptances against two.}
 Given this \teal{unsupported margin over ResNet 50} relative to the added storage cost, Wide ResNet 101-2 \blue{would be difficult to accommodate on memory-constrained devices such as wearables or embedded edge devices (deployment on such devices was not evaluated here)}; it is justified only in settings without tight memory budgets, e.g., cloud or edge-server inference.
 
 
@@ -2946,7 +2946,7 @@ A plausible contributor to this fold-to-fold dispersion is physical and physiolo
 
 \begin{table}[t!]
     \centering
-    \caption{Prediction results of the \textit{top-12 best} models ($\mu \pm \sigma$\blue{ over folds; positive class: high quality}). \blue{Selected by inspecting all results after the fact: an exploratory benchmark, not a prediction of future performance (see text).} \teal{Last row: a reference that uses no signal (static recordings labelled high quality, walking recordings low quality); it is not included in the quartile marks.}}
+    \caption{Prediction results of the \textit{top-12 best} models ($\mu \pm \sigma$\blue{ over folds; positive class: high quality}). \blue{Selected by inspecting all results after the fact: an exploratory benchmark, not a prediction of future performance (see text).} \teal{Last row: a reference that uses no signal (static recordings labeled high quality, walking recordings low quality); it is not included in the quartile marks.}}
     \label{tab:Averages_of_best models}
     \adjustbox{max width=\columnwidth,center}{
 
@@ -3009,7 +3009,7 @@ WiResNet: 101-2 & \purpole{PMix} & \textbf{$\triangle$\,0.864} $\pm$ \textbf{$\t
 
 Beyond the per-family results in Section~\ref{sec_analysis}, a consistent pattern emerges regarding which architectural properties benefit most from \gls{PMix} relative to a single projection such as \gls{RP}.
 Transformer-based models achieve their best scores predominantly with \gls{PMix} rather than \gls{GAF} or \gls{MTF} alone.
-Self-attention computes pairwise interactions across the entire input, which aligns naturally with the global, all-pairs encoding already present in \gls{RP} and \gls{GAF} (Section~\ref{sec_rp} and \ref{sec_gaf}), and with PMix's fusion of multiple such global encodings into a single input. 
+Self-attention computes pairwise interactions across the entire input, which aligns naturally with the global, all-pairs encoding already present in \gls{RP} and \gls{GAF} (Sections~\ref{sec_rp} and \ref{sec_gaf}), and with PMix's fusion of multiple such global encodings into a single input. 
 This may explain why these architectures extract comparatively little additional benefit from \gls{MTF}, whose transition-probability encoding (Section~\ref{sec_mtf}) is comparatively local and discretized.
 
 Among residual networks (Tables~\ref{tab:Averages_of_ResNet}, \ref{tab:Averages_of_ResNeXt}, and \ref{tab:Averages_of_WideResNet}), the higher-capacity variants (ResNet 50, 101, and Wide ResNet 101-2) achieved their best scores with \gls{PMix}, while the shallower ResNet 18 and 34 performed comparably or better with \gls{RP} alone. Convolutional layers integrate information across channels through learned filters, so a model with more capacity may be better positioned to learn a useful combination of PMix's four fused projections, whereas shallower networks may lack the capacity to fully exploit this additional channel information without overfitting, given the limited training data.
@@ -3074,7 +3074,7 @@ RISEC & $+0.000$ [$-0.14$, $0.16$] & $+0.000$ [$-0.04$, $0.04$] & $+0.000$ [$-0.
 \subsection{Ablation of the fusion strategy}
 \label{sec:ablation_fusion}
 
-\teal{Whether learnable fusion adds value beyond simply combining the four projections is tested by comparing four input strategies for the same backbones: (a) the \emph{strongest single projection} for that backbone, taken from the preceding tables (GAF, MTF or RP, chosen by fold-wise $\kappa$ on the same folds, which if anything favours this baseline); (b) \emph{channel stacking}, in which the four projections are fed to a backbone whose first convolution is expanded to four input channels (the pretrained kernels of the first three channels are kept and the kernel of the fourth channel is initialised with their mean); (c) \emph{fixed averaging}, in which the four projections are averaged with equal weights $1/4$ and replicated to three channels, so that the adapter has no learnable parameters; and (d) learnable \emph{PMix}. All variants use the same outer folds, subject assignments, seeds and training procedure, and the learning rate is searched again inside each fold for every variant. Six backbones from different families are used (Table~\ref{tab:ablation}).
+\teal{Whether learnable fusion adds value beyond simply combining the four projections is tested by comparing four input strategies for the same backbones: (a) the \emph{strongest single projection} for that backbone, taken from the preceding tables (GAF, MTF or RP, chosen by fold-wise $\kappa$ on the same folds, which if anything favors this baseline); (b) \emph{channel stacking}, in which the four projections are fed to a backbone whose first convolution is expanded to four input channels (the pretrained kernels of the first three channels are kept and the kernel of the fourth channel is initialized with their mean); (c) \emph{fixed averaging}, in which the four projections are averaged with equal weights $1/4$ and replicated to three channels, so that the adapter has no learnable parameters; and (d) learnable \emph{PMix}. All variants use the same outer folds, subject assignments, seeds and training procedure, and the learning rate is searched again inside each fold for every variant. Six backbones from different families are used (Table~\ref{tab:ablation}).
 We state in advance how the outcome will be read: if fixed averaging or plain stacking reaches the same pooled $\kappa$ as PMix within the bootstrap interval, the claim that learnable fusion adds value over a fixed combination is not supported, and we say so.}
 \teal{Learnable \gls{PMix} had the highest (or tied highest) fold-wise mean $\kappa$ of the four input strategies for 4 of the 6 backbones (Wide ResNet 101-2, MNASNet 1.0, ViT-B/32 and AlexNet); channel stacking was highest for ResNet 50 and ShuffleNet V2 $\times$0.5. In the pooled paired comparison, PMix exceeded channel stacking with a 95\% interval above zero only for MNASNet 1.0, and it exceeded neither fixed averaging nor the strongest single projection with such an interval for any backbone (point estimates of $\Delta\kappa$ across the six backbones: $-0.165$ to $+0.319$ against stacking, $+0.000$ to $+0.245$ against fixed averaging and $-0.108$ to $+0.164$ against the strongest single projection). Three cells of Table~\ref{tab:ablation} (the strongest single projection of ResNet 50, and fixed averaging for Wide ResNet 101-2 and ViT-B/32) equal the condition-only reference of Section~\ref{sec:condonly} ($\kappa$ $0.833\pm0.326$, F1 $0.955\pm0.083$).}
 
@@ -3107,7 +3107,7 @@ AlexNet & $0.725\pm0.367$\textsuperscript{RP} & $0.896\pm0.154$ & $0.750\pm0.337
 \label{sec:failure}
 
 \blue{Table~\ref{tab:subject_errors} lists, for each held-out subject and each principal comparator, the OOF errors, split into false acceptances (FP, a low-quality recording accepted) and false rejections (FN, a high-quality recording rejected); Table~\ref{tab:condition_errors} splits the errors by recording condition (static versus walking). Figure~\ref{fig:failure_cases} shows representative false-acceptance and false-rejection signals with their GASF, GADF, MTF and RP representations, and we assess whether the misclassified recordings are visibly borderline or severely corrupted. This analysis replaces the earlier inference of subject-driven errors from repeated summary statistics, and it shows directly whether the large fold-wise dispersion is driven by a few subjects.}
-\blue{Across the six comparators there were 25 out-of-fold errors (summed over models); S04 (7), S12 (7) and S03 (5) account for 76\% of them, and 3 of the 12 subjects were classified without error by all six models. 11 of the 25 errors (44\%) occurred in walking recordings, which make up 25\% of the data; false acceptances numbered 18 and false rejections 7. For the vision models, the median distance of the predicted probability of high quality from 0.5 was 0.47 for misclassified recordings and 0.47 for correctly classified ones, so the errors were made with the same confidence as the correct predictions.} \teal{Seventeen of the 25 errors (68\%) fall on the three recordings whose label disagrees with the recording condition (Section~\ref{sec:condonly}): the static low-quality recordings of S04 and S12, accepted by all six comparators, and the walking high-quality recording of S03, rejected by five of the six. These errors are not borderline cases (Figure~\ref{fig:failure_cases}): the two accepted static recordings are visibly corrupted, with an irregular waveform without distinct pulses (S04) and large impulsive dips (S12), whereas the rejected walking recording shows clean, regular pulses.}
+\blue{Across the six comparators there were 25 out-of-fold errors (summed over models); S04 (7), S12 (7) and S03 (5) account for 76\% of them, and 3 of the 12 subjects were classified without error by all six models. Eleven of the 25 errors (44\%) occurred in walking recordings, which make up 25\% of the data; false acceptances numbered 18 and false rejections 7. For the vision models, the median distance of the predicted probability of high quality from 0.5 was 0.47 for misclassified recordings and 0.47 for correctly classified ones, so the errors were made with the same confidence as the correct predictions.} \teal{Seventeen of the 25 errors (68\%) fall on the three recordings whose label disagrees with the recording condition (Section~\ref{sec:condonly}): the static low-quality recordings of S04 and S12, accepted by all six comparators, and the walking high-quality recording of S03, rejected by five of the six. These errors are not borderline cases (Figure~\ref{fig:failure_cases}): the two accepted static recordings are visibly corrupted, with an irregular waveform without distinct pulses (S04) and large impulsive dips (S12), whereas the rejected walking recording shows clean, regular pulses.}
 
 \begin{table*}[t!]
 \centering
@@ -3198,7 +3198,7 @@ MNASNet: 1.0 + PMix & 0.580 & 0.971 & 0.538 & 0.850 & 0.907 & 0.580 & 0.971 & 0.
 \subsection{Runtime resources under a common methodology}
 \label{sec:resources}
 
-  \blue{Table~\ref{tab:resources} reports latency and memory for the principal comparators under the methodology of Section~\ref{sec:metrics}: end-to-end wall-clock time from the raw signal to the prediction with explicit device synchronisation, decomposed into projection generation, host-to-device transfer and GPU forward pass, together with model storage, peak host \gls{RAM} and peak \gls{GPU} memory. Storage is the size of the serialised model (\texttt{torch.save} of the state dictionary, or \texttt{pickle} for the 1D classifiers).}
+  \blue{Table~\ref{tab:resources} reports latency and memory for the principal comparators under the methodology of Section~\ref{sec:metrics}: end-to-end wall-clock time from the raw signal to the prediction with explicit device synchronization, decomposed into projection generation, host-to-device transfer and GPU forward pass, together with model storage, peak host \gls{RAM} and peak \gls{GPU} memory. Storage is the size of the serialized model (\texttt{torch.save} of the state dictionary, or \texttt{pickle} for the 1D classifiers).}
 
 \begin{table*}[t!]
   \centering
@@ -3238,7 +3238,7 @@ MNASNet: 1.0 + PMix & 0.580 & 0.971 & 0.538 & 0.850 & 0.907 & 0.580 & 0.971 & 0.
 
 
 \teal{Several limitations must be acknowledged regarding the scope of the evaluation.}
-The study relied exclusively on the \gls{BUTPPG} dataset, which currently represents the only publicly available dataset labeled for \gls{SQA} task.
+The study relied exclusively on the \gls{BUTPPG} dataset, which currently represents the only publicly available dataset labeled for the \gls{SQA} task.
 Consequently, the performance of the proposed \gls{CV} framework may vary across external datasets that utilize different acquisition protocols, sensor specifications, and signal lengths.
 Furthermore, the absence of confirmed cardiac arrhythmia cases in the \gls{BUTPPG} population limits the clinical generalizability of the findings to more diverse medical conditions.
 The relatively small sample size also resulted in a constrained testing environment, which may not fully capture the statistical variability found in real-world data.
@@ -3247,7 +3247,7 @@ Therefore, future research should focus on the development of novel datasets to 
 
 \teal{
   \subsection{Internal versus external validity.} \gls{LOSO} cross-validation on \gls{BUTPPG} is an \emph{internal} validation: it estimates how well a model trained on some subjects of this dataset predicts the quality label of an unseen subject recorded with the same device, protocol, annotators and labeling criterion. It is not an external validation. \gls{BUTPPG} contains 12 healthy volunteers recorded with a smartphone camera on the fingertip, in a seated and a walking condition, without confirmed arrhythmias. The robustness of PMix, or of any model in this study, across other sensors (e.g., wrist-worn reflectance \gls{PPG}), acquisition conditions, skin tones, perfusion levels, motion types and clinical populations is therefore unverified. Statements about smartwatches, wearables, remote healthcare or clinical deployment in this paper are prospective motivations, not findings.}
-\red{Regarding acquisition conditions specifically, low-quality recordings in \gls{BUTPPG} come predominantly from the walking condition, \teal{and the condition-only reference of Section~\ref{sec:condonly} shows that the best classifiers of this study make the same predictions as a rule that only detects walking. Whether they would detect signal degradation where it does not coincide with walking, or} transfer to other artefact types (ambient-light leakage, poor contact, pressure changes)\teal{,} cannot be assessed with this dataset. A natural next step is cross-dataset evaluation on public wearable \gls{PPG} datasets that include a synchronised \gls{ECG} reference, assigning proxy labels with a heart-rate-agreement criterion analogous to that of \gls{BUTPPG}.}
+\red{Regarding acquisition conditions specifically, low-quality recordings in \gls{BUTPPG} come predominantly from the walking condition, \teal{and the condition-only reference of Section~\ref{sec:condonly} shows that the best classifiers of this study make the same predictions as a rule that only detects walking. Whether they would detect signal degradation where it does not coincide with walking, or} transfer to other artifact types (ambient-light leakage, poor contact, pressure changes)\teal{,} cannot be assessed with this dataset. A natural next step is cross-dataset evaluation on public wearable \gls{PPG} datasets that include a synchronized \gls{ECG} reference, assigning proxy labels with a heart-rate-agreement criterion analogous to that of \gls{BUTPPG}.}
 
 \blue{
   \subsection{Labels, comparators and statistics.} The labels are a proxy for heart-rate interpretability and not a general clinical-suitability label. The 1D classifiers were not tuned, so the comparison is against library-default reference implementations. Fold-wise metrics rest on four recordings per fold, and the best configuration was selected among 319 candidates on 12 subjects, so the reported ranking is exploratory (Section~\ref{sec_topmodels}); the pooled analyses of Sections~\ref{sec:pooled}--\ref{sec:oversampling} give the corresponding uncertainty.} \teal{Finally, the quality labels of \gls{BUTPPG} agree with the recording condition for 45 of the 48 recordings, so this dataset cannot separate quality assessment from condition detection; a dataset in which the two vary independently is needed for that.}
@@ -3257,7 +3257,7 @@ Therefore, future research should focus on the development of novel datasets to 
 
 
 Several implementation-level limitations provide opportunities for further optimization.
-Although random oversampling was utilized to address class imbalance, specialized time series augmentation techniques could be explored to simultaneously balance and expand the training distribution~\cite{TimeSeriesAugmentation}.
+Although random oversampling was utilized to address class imbalance, specialized time-series augmentation techniques could be explored to simultaneously balance and expand the training distribution~\cite{TimeSeriesAugmentation}.
 Additionally, the application of resizing transforms to adapt projection images to model input requirements may have suppressed fine-grained spatial relationships within the encoding matrices.
 This potential loss of information suggests that the current performance of the \gls{CV} architectures represents a lower bound rather than their maximum theoretical capacity.
 While early stopping was employed to mitigate overfitting, future research should include a comprehensive sensitivity analysis to evaluate how this mechanism influences the convergence of high-complexity models.
@@ -3317,7 +3317,7 @@ Future research will focus on the development of novel datasets to facilitate ro
 
 \section*{Code and data availability}
 
-\teal{\gls{BUTPPG} dataset~\cite{butppg} and the source code are publicly available\footnote{\url{https://gitlab.com/lisa-unb/projection-based-biological-signal-processing}}.}
+\teal{The \gls{BUTPPG} dataset~\cite{butppg} and the source code are publicly available\footnote{\url{https://gitlab.com/lisa-unb/projection-based-biological-signal-processing}}.}
 
 \section*{Declaration of AI-assisted technologies}
 
@@ -3348,8 +3348,8 @@ Entries were checked against the released code.}
   Native projection size & $300\times300$ \\
   Resizing & bilinear (torchvision \texttt{Resize}, antialias on) to the backbone input size ($224\times224$ for all models of Table~\ref{tab:app_lr}) \\
   Projection called ``GAF'' in the result tables & GASF (summation); single projections (GAF, MTF, RP) are replicated into 3 identical channels \\
-  Normalisation before PMix & none \\
-  ImageNet mean/SD normalisation & none \\
+  Normalization before PMix & none \\
+  ImageNet mean/SD normalization & none \\
   \bottomrule
   \end{tabular}
 \end{table*}
@@ -3365,10 +3365,10 @@ Entries were checked against the released code.}
   \midrule
   PMix channels $p$, $q$ & 4, 3 (\texttt{Conv2d(4,3,1,bias=False)}, 12 weights) \\
   Activation $\mathcal{A}$, bias & identity, none \\
-  Initialisation of $W$ & PyTorch default, uniform on $[-0.5,0.5]$ \\
+  Initialization of $W$ & PyTorch default, uniform on $[-0.5,0.5]$ \\
   Fine-tuning scope & all layers (nothing frozen) \\
   Classification head & new linear layer, 2 outputs, Xavier-uniform weights \\
-  Optimiser, loss & Adam (PyTorch defaults except the learning rate; no weight decay), no scheduler; unweighted cross-entropy; batch size 32 \\
+  Optimizer, loss & Adam (PyTorch defaults except the learning rate; no weight decay), no scheduler; unweighted cross-entropy; batch size 32 \\
   Early stopping & Eq.~\ref{eq_median}, window 10, threshold 0.1, on the validation loss; at most 5000 epochs; evaluated model = epoch with the highest validation accuracy \\
   Learning-rate search & Optuna, default TPE sampler and median pruner, at most 50 trials (completed or pruned), log-uniform on $[10^{-5},10^{-1}]$, objective validation accuracy (9/2 subjects in the nested protocol) \\
   Oversampling & imbalanced-learn \texttt{RandomOverSampler} (default strategy), training indices only, drawn once per fit; 1D and vision models alike \\
